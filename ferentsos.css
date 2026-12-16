@@ -113,3 +113,10 @@ body { background:var(--fos-bg); color:var(--fos-text);font-family:Inter,system-
 :root.dark #fosSidebar .fos-wordmark{color:#f3f5f1}
 :root.dark #fosSidebar .fos-wordmark span{color:#83c4a8}
 #fosSidebar .fos-version{margin-left:auto;font-size:9px;padding:2px 4px;flex-shrink:0}
+
+/* FerentsOS brand lockup v2: preserve approved proportions, no cramped label. */
+#fosSidebar .fos-brand{padding:9px 10px 24px;gap:12px;width:100%;min-height:68px;box-sizing:border-box;align-items:center;justify-content:flex-start}
+#fosSidebar .fos-brand-icon{width:46px;height:46px;flex:0 0 46px;object-fit:contain}
+#fosSidebar .fos-wordmark{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:19px;line-height:1.05;font-weight:800;letter-spacing:-.045em;white-space:nowrap;flex-shrink:0}
+#fosSidebar .fos-version{display:none}
+@media (max-width:900px) and (min-width:701px){#fosSidebar .fos-brand{gap:9px;padding-left:7px}#fosSidebar .fos-brand-icon{width:41px;height:41px;flex-basis:41px}#fosSidebar .fos-wordmark{font-size:17px}}

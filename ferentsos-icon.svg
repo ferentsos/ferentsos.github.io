@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-<title id="title">FerentsOS — ƒ_</title>
-<rect x="3.5" y="3.5" width="57" height="57" rx="17" fill="#ffffff" stroke="#327c6e" stroke-width="5"/>
-<path d="M24 50c2.6-7.6 3.9-14.4 5.2-22.9 1.2-8 3.8-13.6 11.6-13.6 2 0 3.7.3 5.1 1l-1.6 5.5c-1.3-.6-2.2-.8-3.1-.8-3.5 0-4.9 3.5-6 10.1l-.5 3.3h8l-1.1 5.5h-7.8c-1.1 6.1-2.4 11.5-4.7 16.4-2.5 5.3-6.2 7.5-11.4 7.5-1.3 0-2.9-.3-4.2-.8l1.5-5.3c.9.4 1.5.5 2.2.5 2.4 0 3.6-2.4 4.8-5.9z" transform="translate(5,4) scale(.82)" fill="#327c6e"/>
-<rect x="39" y="45" width="13" height="4.3" rx="2.15" fill="#327c6e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="FerentsOS">
+<title>FerentsOS</title>
+<rect x="3.5" y="3.5" width="57" height="57" rx="17" fill="#ffffff" stroke="#327c6e" stroke-width="4.6"/>
+<path d="M222 836H60L72 905L241 944L264 1066Q301 1264 408.0 1353.0Q515 1442 693 1442Q784 1442 852 1421L813 1199H749L737 1311Q716 1332 681 1332Q628 1332 595.0 1278.5Q562 1225 538 1098L509 940H715L697 836H491L269 -436H0Z" transform="matrix(0.0197018 0 0 -0.0197018 18.0000000 40.4100106)" fill="#327c6e"/>
+<rect x="39" y="43.5" width="12.5" height="4.5" rx="2.25" fill="#327c6e"/>
 </svg>
