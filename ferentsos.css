@@ -78,3 +78,28 @@ body { background:var(--fos-bg); color:var(--fos-text);font-family:Inter,system-
   .fos-crumb {max-width:calc(100vw - 90px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fos-topright {margin-left:auto}
 }
+
+/* FerentsOS 0.9 — unified expandable sidebar */
+#fosSidebar.fos-sidebar{width:252px;min-width:252px;overflow-x:hidden; scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
+#fosSidebar.fos-sidebar:hover{scrollbar-color:#b6c1b9 transparent}
+.fos-nav{padding-bottom:12px}
+.fos-group-label{padding-top:20px}
+.fos-nav-item{min-height:40px;padding:10px 12px;gap:12px;transition:background .18s ease,color .18s ease}
+.fos-nav-icon{width:23px;font-size:17px;line-height:1;filter:saturate(.88)}
+.fos-nav-parent{font:inherit;font-size:13px;font-weight:650}
+.fos-chevron{margin-left:auto;display:inline-grid;place-items:center;width:18px;height:18px;font-size:16px;color:var(--fos-muted);transition:transform .23s ease}
+.fos-nav-parent[aria-expanded="true"] .fos-chevron{transform:rotate(90deg)}
+.fos-subnav{display:grid;grid-template-rows:0fr;opacity:.5;transition:grid-template-rows .27s ease,opacity .22s ease}
+.fos-subnav.is-open{grid-template-rows:1fr;opacity:1}
+.fos-subnav-inner{overflow:hidden;min-height:0}
+.fos-nav-child{padding:9px 10px 9px 37px;font-size:12px;min-height:38px;gap:10px;margin:2px 0}
+.fos-nav-child .fos-nav-icon{font-size:15px;width:19px}
+.fos-subnav-inner{border-left:1px solid var(--fos-line);margin-left:23px}
+.fos-nav-child{margin-left:0;padding-left:13px}
+.fos-nav-parent.active-parent{background:var(--fos-tint);color:var(--fos-accent-dark)}
+.fos-sidebar-footer{padding-bottom:8px}
+.fos-nav-item:focus-visible,.fos-chevron:focus-visible{outline:2px solid var(--fos-accent);outline-offset:2px}
+@media (max-width:900px) and (min-width:701px){#fosSidebar.fos-sidebar{width:220px;min-width:220px}}
+@media (max-width:700px){#fosSidebar.fos-sidebar{width:260px;min-width:260px}}
+/* Shared page and sidebar padding/scrolling alignment */
+#fosSidebar.fos-sidebar{box-sizing:border-box}
