@@ -40,27 +40,28 @@ function group(){
   const unit=String(it.unit||'').trim(),note=String(it.note||'').trim();
   const [base,mult]=canon(unit),rawQuantity=num(it.quantity);
   const quantity=rawQuantity===null?null:rawQuantity*mult;
+  const upper=quantity===null?null:Math.max(rawQuantity,num(it.quantity_max)??rawQuantity)*mult;
   // UUID is authoritative. Unlinked legacy items NEVER gain an automatic match.
   const key=[productId||'unlinked:'+norm(name),base,norm(note),quantity===null?'unknown':'known'].join('|');
   let entry=grouped.get(key);
-  if(!entry){entry={key,productId,name,unit:base,note,quantity:quantity===null?null:0,contributors:0};grouped.set(key,entry)}
-  if(quantity!==null)entry.quantity+=quantity;entry.contributors++;
+  if(!entry){entry={key,productId,name,unit:base,note,quantity:quantity===null?null:0,upper:quantity===null?null:0,contributors:0};grouped.set(key,entry)}
+  if(quantity!==null){entry.quantity+=quantity;entry.upper+=upper}entry.contributors++;
  }
  return [...grouped.values()].sort((a,b)=>a.name.localeCompare(b.name,'uk'));
 }
 function nutrient(g){
  const p=getProduct(g);
- if(!p||p.kcal===null||g.quantity===null)return null;
+ if(!p||p.kcal===null||g.quantity===null||g.upper>g.quantity)return null;
  const q=basisAmount(p,g.quantity,g.unit);if(q===null)return null;
  const f=q/100;
  return {kcal:Number(p.kcal)*f,protein:p.protein===null?null:Number(p.protein)*f,fat:p.fat===null?null:Number(p.fat)*f,carbs:p.carbs===null?null:Number(p.carbs)*f};
 }
-function fmtQty(g){return g.quantity===null?(g.unit||'кількість не вказана'):`${fmt(g.quantity)}${g.unit?' '+g.unit:''}`}
+function fmtQty(g){return g.quantity===null?(g.unit||'кількість не вказана'):`${fmt(g.quantity)}${g.upper>g.quantity?'–'+fmt(g.upper):''}${g.unit?' '+g.unit:''}`}
 function render(){groupCache=group();$('countRecipes').textContent=batches.filter(b=>b.recipe_id).length;$('countItems').textContent=groupCache.length;$('countChecked').textContent=groupCache.filter(g=>completed.has(g.key)).length;const known=groupCache.filter(g=>nutrient(g));$('countKnown').textContent=known.length;$('shopEmpty').classList.toggle('hidden',groupCache.length>0);
  $('shoppingItems').innerHTML=groupCache.map(g=>{let k=encodeURIComponent(g.key);let n=nutrient(g);return `<div class="ingredient ${completed.has(g.key)?'checked':''}"><input type="checkbox" data-done="${k}" ${completed.has(g.key)?'checked':''} aria-label="Куплено: ${esc(g.name)}"><label>${esc(g.name.charAt(0).toLocaleUpperCase('uk-UA')+g.name.slice(1))}${!g.productId?`<div class="info">⚠ Не прив’язано до бази — вибери продукт у рецепті</div>`:!getProduct(g)?`<div class="info">⚠ Продукт видалений із бази</div>`:getProduct(g).kcal===null?`<div class="info">⚠ Не вказано калорійність</div>`:''}${g.note?`<div class="info">${esc(g.note)}</div>`:''}</label><span class="amt">${esc(fmtQty(g))}</span><span class="nutrition note">${n?fmt(n.kcal)+' ккал':'—'}</span></div>`}).join('');
  $('sources').innerHTML=batches.length?batches.map(b=>`<div class="source"><div><b>${esc(b.recipe_name)}</b><span class="badge" style="margin-left:8px">${b.servings?fmt(Number(b.servings))+' порц.':'вручну'}</span><div class="note">${(b.items||[]).length} продуктів · ${new Date(b.created_at).toLocaleString('uk-UA')}</div></div><button class="btn" data-delete-batch="${esc(b.id)}">Вилучити</button></div>`).join(''):'<p class="note">Поки порожньо.</p>';
  const kcal=known.reduce((s,g)=>s+nutrient(g).kcal,0),incomplete=groupCache.length-known.length;
- $('nutritionSummary').textContent=groupCache.length?`Орієнтовно ${fmt(kcal)} ккал за ${known.length} розрахованими позиціями. ${incomplete?'Не розраховано '+incomplete+' позицій (немає точної бази продукту, сумісної ваги або кількості).':''} Це НЕ повна калорійність запланованих страв, поки залишаються невідомі позиції.`:'Після додавання рецептів тут з’явиться розрахунок калорій за власною базою продуктів.';
+ $('nutritionSummary').textContent=groupCache.length?`Орієнтовно ${fmt(kcal)} ккал за ${known.length} розрахованими позиціями. ${incomplete?'Не розраховано '+incomplete+' позицій (є діапазон або бракує даних про продукт, вагу чи кількість).':''} Це НЕ повна калорійність запланованих страв, поки залишаються невідомі позиції.`:'Після додавання рецептів тут з’явиться розрахунок калорій за власною базою продуктів.';
  $('productCount').textContent=products.length;$('productPendingCount').textContent=products.filter(p=>p.kcal===null).length+' без калорійності';
  $('productsList').innerHTML=products.length?`<div class="product product-head"><span>Продукт</span><span>Ккал</span><span>Білки</span><span class="hide-sm">Жири</span><span class="hide-sm">Вуглеводи</span><span class="hide-sm">Клітковина</span><span>Дія</span></div>`+products.map(p=>`<div class="product"><span><b>${esc(p.name)}</b>${p.auto_created&&p.kcal===null?'<div class="product-pending">Новий із рецепта · потребує заповнення</div>':''}<div class="note">на 100 ${p.unit_basis==='g'?'г':'мл'}${p.note?' · '+esc(p.note):''}</div></span><span>${p.kcal===null?'<span class="product-pending">⚠ Немає даних</span>':fmt(Number(p.kcal))}</span><span>${p.protein===null?'—':fmt(Number(p.protein))}</span><span class="hide-sm">${p.fat===null?'—':fmt(Number(p.fat))}</span><span class="hide-sm">${p.carbs===null?'—':fmt(Number(p.carbs))}</span><span class="hide-sm">${p.fiber===null?'—':fmt(Number(p.fiber))}</span><span><button class="btn" data-edit-product="${esc(p.id)}" title="Редагувати">✎</button><button class="btn" data-remove-product="${esc(p.id)}" aria-label="Видалити продукт">×</button></span></div>`).join(''):'<p class="note">Твоя база поки порожня. Додай продукт за його етикеткою або власною таблицею.</p>';
  const previous=$('convProduct').value;
