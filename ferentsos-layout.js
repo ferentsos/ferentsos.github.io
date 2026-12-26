@@ -9,7 +9,7 @@ const items=[
  {group:'МОДУЛІ',items:[['🥗','Харчування',null],['🏋️','Тренування','index.html#fitness'],['💰','Фінанси','index.html#finance'],['💡','Ідеї','index.html#ideas']]},
  {group:'ПРОСТОРИ',items:[['🔒','Особистий','index.html#personal'],['🤝','Спільний','index.html#shared']]}
 ];
-const children=[['📖','Книга рецептів','recipes.html'],['🛒','Покупки й продукти','shopping.html'],['📅','Планування меню','meal-planner.html']];
+const children=[['📖','Книга рецептів','recipes.html'],['🛒','Список покупок','shopping.html'],['🥫','База продуктів','products.html'],['📅','Планування меню','meal-planner.html']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 function isActive(url){if(!url)return false;const [path,hash]=url.split('#');return path===page && (page!=='index.html'||(hash||'home')===activeSection());}
 let expanded=page!=='index.html';
