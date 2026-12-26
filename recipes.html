@@ -101,8 +101,78 @@
 .book-counts span{gap:6px;white-space:nowrap}
 .book-counts span+span{border-left:1px solid var(--line);padding-left:14px}
 .book-counts b{background:var(--tint);color:var(--accent);border-radius:20px;min-width:24px;padding:2px 7px;text-align:center;font-variant-numeric:tabular-nums}
+body:has(.filterDialog[open]){overflow:hidden}
+.filterDialog{color:var(--text);background:var(--surface);border:0;width:min(460px,100%);height:100dvh;max-height:100dvh;max-width:100%;margin:0 0 0 auto;padding:0;box-shadow:var(--shadow);font-size:14px}
+.filterDialog[open]{display:flex;flex-direction:column;animation:slideF .2s ease-out}
+.filterDialog::backdrop{background:#08171070}
+@keyframes slideF{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.filterDialog[open]{animation:none}}
+.filterDialog header,.filterDialog footer,.dictRow,.savedF,#newF,.rangeF>div,.choiceF,.prodF>div,.picks,#chipsF{display:flex;align-items:center;gap:8px}
+.filterDialog header,.filterDialog footer{padding:16px 21px;border-bottom:1px solid var(--line);justify-content:space-between}
+.filterDialog header{font-size:20px;letter-spacing:-.03em}
+.filterDialog footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#fBody,#dictContent{flex:1;overflow:auto;padding:16px 22px;overscroll-behavior:contain}
+.filterDialog p,.nutri small,.taxonomy small,.filterDialog small,#chipsF,#warnF{color:var(--muted);font-size:12px;line-height:1.55}
+.filterDialog details,.taxonomy details{border-top:1px solid var(--line)}
+.filterDialog summary,.taxonomy summary{cursor:pointer;padding:15px 0;font-weight:650}
+.filterDialog details[open],.taxonomy details[open]{padding-bottom:12px}
+.choiceF{padding:8px 0;cursor:pointer;overflow-wrap:anywhere}
+.choiceF small,.filterDialog summary small{margin-left:auto;color:var(--accent);float:right}
+.choiceF input{width:17px;height:17px;accent-color:var(--accent)}
+.filterDialog input:not([type=checkbox]),.filterDialog select{background:var(--surface);color:var(--text);font:inherit;border:1px solid var(--line);padding:10px;border-radius:9px;min-width:0;width:100%;flex:1}
+.filterDialog button:not(.primary),#chipsF button{padding:7px 10px;font:inherit;font-size:12px;border:1px solid var(--line);color:var(--text);background:var(--soft);border-radius:8px;cursor:pointer}
+.filterDialog button:disabled{opacity:.5}
+.filterDialog .primary{font-size:13px}
+.filterDialog button:hover,#chipsF button:hover{filter:brightness(.93)}
+.filterDialog #applyF{flex:1}
+#errF{color:#c45a42;padding:0 18px}
+#dictF,.prodF,.rangeF{margin:12px 0}
+.rangeF strong,.prodF label,.taxonomy strong{font-size:13px;font-weight:600}
+.rangeF>div,.prodF input,.savedF{margin:8px 0}
+.rangeF button{margin:2px}
+.prodF>div,.picks,#chipsF{flex-wrap:wrap}
+.dictRow{border-bottom:1px solid var(--line);padding:11px 0}
+.dictRow span{flex:1;min-width:0;overflow-wrap:anywhere}
+#newF{margin:18px 0}
+#chipsF:not(:empty){margin:-7px 0 18px}
+#chipsF button,#favF[aria-pressed=true],.nutri,.picks input:checked+span{background:var(--tint);color:var(--accent);border-color:transparent}
+#chipsF button{border-radius:20px}
+#chipsF button:last-child{background:none;color:var(--muted);text-decoration:underline}
+#rollF{font-size:16px}
+.nutri,.taxonomy{background:var(--soft);color:var(--text);padding:14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.nutri small,.taxonomy small{display:block;margin:4px 0}
+.taxonomy summary{padding:10px 0;color:var(--text);overflow-wrap:anywhere}
+.taxonomy summary span{margin-left:10px;font-weight:400;color:var(--accent)}
+.picks label{cursor:pointer;position:relative}
+.picks span{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 11px;overflow-wrap:anywhere}
+.picks input{position:absolute;opacity:0;inset:0;cursor:pointer;height:100%;margin:0}
+.picks input:focus-visible+span{outline:2px solid var(--accent)}
+.picks input:checked+span:before{content:"✓ "}
+.clockF{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.clockF legend{padding:0;margin-bottom:6px}
+.clockF label{display:flex;align-items:center;gap:5px;min-width:0}
+.clockF input{min-width:0}
+#cards .summaryF{display:block;color:var(--muted);font-size:12px;margin:6px 0;line-height:1.5}
+#cards.list .recipeinfo>div{min-width:0;overflow-wrap:anywhere}
+#cards .tag,.recipe-chip{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.toolbar{gap:6px}.toolbar .select{max-width:100%;min-width:0;flex:1}.filterDialog footer{padding-inline:10px;gap:4px}.filterDialog #applyF{padding-inline:5px}.cards.list .recipeinfo{flex-wrap:wrap}.taxonomy summary span{display:block;margin:3px 0}}
+
+#recipeForm [hidden]{display:none!important}
+#recipeForm .field{min-width:0}
+#recipeForm .picks input{padding:0}
+.filterDialog details summary{list-style-position:inside}
+.filterDialog .choiceF{overflow-wrap:anywhere}
+.filterDialog .choiceF input{flex-shrink:0}
+#fBody>.savedF select{min-width:0}
+#fBody .prodF button,#chipsF button{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:440px){#sortF{min-width:115px;max-width:calc(100% - 105px)}.toolbar .viewtoggle{margin-left:auto}}
 </style><link rel="stylesheet" href="ferentsos.css?v=093"><link rel="icon" type="image/png" href="favicon.png?v=093"><link rel="shortcut icon" href="favicon.ico?v=093"></head><body><div class="app"><aside class="fos-sidebar" id="fosSidebar" aria-label="Бокова навігація"></aside><div id="fosNavBackdrop" aria-hidden="true"></div><script src="ferentsos-layout.js?v=093"></script><main class="main"><header class="top"><button id="fosNavToggle" aria-label="Відкрити меню" aria-controls="fosSidebar" aria-expanded="false" type="button">☰</button><div class="topright"><span id="cloudStatus" class="cloudstatus">○ Не підключено</span><button class="ghost" id="accountBtn" style="display:none">Вийти</button><button class="ghost extra" id="exportBtn">↓ Експорт JSON</button><button class="ghost extra" id="importBtn">↑ Імпорт</button></div></header><div class="content"><div class="book-heading"><h1>Книга рецептів</h1>
-<div class="book-counts" aria-live="polite" aria-atomic="true"><span>Усі записи <b id="statAll">0</b></span><span>Обрані <b id="statFav">0</b></span></div></div><div id="cloudWelcome" class="cloudwelcome" hidden><strong>Хмарна книга порожня.</strong><p>Твої старі рецепти залишилися в цьому браузері. Можеш перенести їх до Supabase, або почати з чистої бази.</p><button class="primary" id="migrateLocal">Перенести рецепти з цього браузера</button> <button class="ghost" id="migrateSeed">Додати початкову колекцію</button> <button class="ghost" id="dismissWelcome">Почати з порожньої книги</button></div><button class="primary" id="addBtn">＋ Додати рецепт</button> <button class="ghost" id="urlImportBtn">🔗 Імпортувати за посиланням</button> <a class="ghost" href="shopping.html" style="text-decoration:none">🛒 Покупки</a> <a class="ghost" href="meal-planner.html" style="text-decoration:none">▦ План меню</a> <button class="ghost mobilemenu" id="exportMobile">↓ Експорт</button><div class="toolbar"><label class="search"><span>⌕</span><input id="q" placeholder="Шукати страву, продукт, джерело..." aria-label="Пошук рецептів"></label><select class="select" id="collection" aria-label="Колекція рецептів"><option value="all">Усі колекції</option><option value="family">Сімейні</option><option value="gourmet">Гурман</option><option value="sport">Спорт</option></select><select class="select" id="category" aria-label="Тип продукту"><option value="all">Усі продукти</option><option>Курятина</option><option>Свинина</option><option>Риба</option><option>Десерти</option><option>Інше</option></select><select class="select" id="status" aria-label="Статус"><option value="all">Усі записи</option><option value="fav">Обрані</option></select><div class="viewtoggle"><button id="gridBtn" class="sel" aria-pressed="true">▦ Галерея</button><button id="listBtn" aria-pressed="false">☰ Список</button></div></div><div class="cards" id="cards"></div><div class="notice">Після авторизації записи зберігаються в Supabase. Для резервної копії натисни «Експорт JSON».</div></div></main></div><div id="modal" class="backdrop"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialogtop"><b id="modalTitle">Рецепт</b><button id="closeModal" class="ghost">✕ Закрити</button></div><div id="modalBody" class="dialogbody"></div></div></div><input id="fileInput" type="file" accept="application/json,.json" hidden><div id="toast" class="toast"></div><div id="authGate" class="authgate"><div class="authbox"><div class="brand"><span class="brandmark">F.</span> FerentsOS</div><h2>Вхід до Книги рецептів</h2><p>Увійди через email, щоб рецепти зберігалися в Supabase й відкривалися на різних пристроях.</p><form id="authForm"><label for="authEmail">Email</label><input type="email" id="authEmail" required autocomplete="email"><label for="authPassword">Пароль</label><input type="password" id="authPassword" required minlength="6" autocomplete="current-password"><div id="authError" class="autherror" role="status"></div><button class="primary" id="authSubmit" type="submit">Увійти</button></form><button class="ghost" id="authModeBtn" type="button">Створити акаунт</button><p class="authnote">Тільки авторизований користувач може читати або змінювати свої рецепти. Акаунти наразі мають окремі колекції.</p></div></div>
+<div class="book-counts" aria-live="polite" aria-atomic="true"><span>Усі записи <b id="statAll">0</b></span><span>Обрані <b id="statFav">0</b></span></div></div><div id="cloudWelcome" class="cloudwelcome" hidden><strong>Хмарна книга порожня.</strong><p>Твої старі рецепти залишилися в цьому браузері. Можеш перенести їх до Supabase, або почати з чистої бази.</p><button class="primary" id="migrateLocal">Перенести рецепти з цього браузера</button> <button class="ghost" id="migrateSeed">Додати початкову колекцію</button> <button class="ghost" id="dismissWelcome">Почати з порожньої книги</button></div><button class="primary" id="addBtn">＋ Додати рецепт</button> <button class="ghost" id="urlImportBtn">🔗 Імпортувати за посиланням</button> <a class="ghost" href="shopping.html" style="text-decoration:none">🛒 Покупки</a> <a class="ghost" href="meal-planner.html" style="text-decoration:none">▦ План меню</a> <button class="ghost mobilemenu" id="exportMobile">↓ Експорт</button><div class="toolbar"><label class="search"><span>⌕</span><input id="q" placeholder="Шукати страву, продукт, джерело..." aria-label="Пошук рецептів"></label><button id="openF" class="ghost" aria-haspopup="dialog">Фільтри</button><select class="select" id="sortF" aria-label="Сортування"></select><button class="ghost" id="favF" aria-pressed="false">☆ Обрані</button><button class="ghost" id="rollF" aria-label="Випадковий рецепт" title="Випадковий рецепт">🎲</button><div class="viewtoggle"><button id="gridBtn" class="sel" aria-pressed="true">▦ Галерея</button><button id="listBtn" aria-pressed="false">☰ Список</button></div></div><div id="warnF" role="status"></div><div id="chipsF" aria-live="polite"></div><div class="cards" id="cards"></div><div class="notice">Після авторизації записи зберігаються в Supabase. Для резервної копії натисни «Експорт JSON».</div></div></main></div><dialog class="filterDialog" id="drawerF" aria-labelledby="titleF">
+<header><strong id="titleF">Фільтри</strong><button data-dismiss aria-label="Закрити">✕</button></header>
+<div id="fBody"></div><div role="alert" id="errF"></div>
+<footer><button id="resetF">Скинути</button><button id="saveF">Зберегти набір</button><button id="applyF" class="primary">Показати</button></footer></dialog>
+<dialog class="filterDialog" id="dictDialog" aria-label="Довідники"><header><strong>Довідники</strong><button data-dismiss>Готово</button></header><div id="dictContent"></div></dialog>
+<div id="modal" class="backdrop"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialogtop"><b id="modalTitle">Рецепт</b><button id="closeModal" class="ghost">✕ Закрити</button></div><div id="modalBody" class="dialogbody"></div></div></div><input id="fileInput" type="file" accept="application/json,.json" hidden><div id="toast" class="toast"></div><div id="authGate" class="authgate"><div class="authbox"><div class="brand"><span class="brandmark">F.</span> FerentsOS</div><h2>Вхід до Книги рецептів</h2><p>Увійди через email, щоб рецепти зберігалися в Supabase й відкривалися на різних пристроях.</p><form id="authForm"><label for="authEmail">Email</label><input type="email" id="authEmail" required autocomplete="email"><label for="authPassword">Пароль</label><input type="password" id="authPassword" required minlength="6" autocomplete="current-password"><div id="authError" class="autherror" role="status"></div><button class="primary" id="authSubmit" type="submit">Увійти</button></form><button class="ghost" id="authModeBtn" type="button">Створити акаунт</button><p class="authnote">Тільки авторизований користувач може читати або змінювати свої рецепти. Акаунти наразі мають окремі колекції.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SEED=[{"id":"family-pie","name":"Дідусевий пиріг","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥧","time":"","rating":"","ingredients":"- стакан напівгрубої муки\n- півпакетика порошка для печива ( kypřící prášek)\n- стакан цукру\nпівпачки маргарина\n- стакан муки , перемішаний із іншою половиною порошка для печива\n- одне яйце\n- трішки молока\nпівкілограма творога\nтрохи цукру ( на свій смак )\nяйце (для начинки; кількість у джерелі не уточнена)\nфрукти ( слива , абрикос , афини )","steps":"Основа.\nУ велику миску  поступово кидаєш і перемішуєш :\n- стакан напівгрубої муки\n- півпакетика порошка для печива ( kypřící prášek)\n- стакан цукру\nДодаєш півпачки маргарина і розтираєш.\nЗ даної суміші відбираєш один стакан і відкладаєш на бік.\nУ миску продовжуєш додавати і поступово перемішувати:\n- стакан муки , перемішаний із іншою половиною порошка для печива\n- одне яйце\n- трішки молока\nМісиш тісто.\nКоли замісив тісто , викладаєш на пергаментний папір , створюєш прямокутну форму.\nНачинка.\nДо півкілограма творога додаємо трохи цукру ( на свій смак ) , трішки перемішуємо , додаємо по яйце і замішуємо до однорідної маси.\nТворог рівномірно наносиш на тісто\nЗверху , на творог, викладаємо фрукти ( слива , абрикос , афини ) .\nДалі беремо стакан , який раніше відклали , і рівномірно посипаємо пиріг.\nПекти у попередньо розігрітій духовці , при температурі 170°С , 30-40 хв.","fav":false,"variantTitle":"Варіант без порошка для печива","variantText":"Першу половину порошка просто не даємо, а замість другої даємо гашену соду (1 ч.л. соди + 1 ч.л. оцту). Молоком можна вимішати залишки соди."},{"id":"family-cutlets","name":"Курячі котлети на дві грудинки","category":"Курятина","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🍗","time":"","rating":"","ingredients":"Куряча грудинка - 2 шт.\nЯйця - 2 шт.\nСметана - 2ст.л.\nГірчиця - 1ст.л.\nСіль\nПерець\nМука - 2ст.л.\nолія (згадана в приготуванні; кількість не зазначена)","steps":"Курячу грудинку порізати на маленькі квадратики. До м'яса додати 2 жовтки, 2 ст.л. сметани, 1ст.л. гірчиці, посолити, поперчити. Це все перемішати. М'ясо на 2 години дати до холодильника. Потім додати збиті білки, 2ст.л. муки і перемішати. Жарити на олії на середньому вогні","fav":false},{"id":"syrnyky","name":"Сирники","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥞","time":"","rating":"","ingredients":"яйце\nдрібку солі\n2 ст.л цукру\n1 ванілін або 2 пакетики ванільного цукру\n+-400 грам творогу\n4 ст.л. муки (залежно від вологості сиру)\nолія\nманка","steps":"Збити до однорідної маси: яйце, дрібку солі , 2 ст.л цукру , 1 ванілін або 2 пакетики ванільного цукру.\nДодати +-400 грам творогу і перемішати.\nДодати 4 ст.л. муки і перемішати. Якщо сир сухий , то менше муки. Якщо мокрий , то більше.\nЗмочити руки в олії, якщо пристає до рук. Формувати кульки (якщо пристає, то змочи руки в олії), обваляти в манці і жарити на середньому вогні.","fav":false},{"id":"family-kruchenyky","name":"Крученики 4-5 порції","category":"Свинина","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥩","time":"","rating":"","ingredients":"Полядвиця / vepřová pečeně - 1 кг\nСир\nГриби\nЦибуля - 1 середня\nМорква - половина\nСпеції\nмука (для обвалювання та загущення, кількості див. інструкцію)\nолія\n3 звичайних цілих перця і 3 духмяних\nмасокс\nвода","steps":"М'ясо нарізати на пластини, пластини поперчити і відбити (з двох сторін). У відбите м'ясо замотати гриби та сир (але по суті будь-що) і скріпити зубочисткою. Крученики обваляти в муці і жарити на олії, на великому вогні, з чотирьох сторін так, щоб м'ясо затягнулося. Піджарені крученики викласти у каструлю. Моркву потерти, цибулю порізати і бланшувати на тій олії. До кручеників додати спеції, 3 звичайних цілих перця і 3 духмяних , масокс, пробланшеровану цибулю та моркву і залити гарячою водою (щоб накрити крученики). Закипить, дали на малий вогонь і варити півтора год. На кінці загустити (підсмажуємо ложку з горою муки, чекаємо поки охолоне, взбиваємо з невеликою кількістю холодної води, додаємо в каструлю, мішаємо, даємо закипіти і знімаємо з вогню)","fav":false},{"id":"family-pancakes-ales","name":"Млинці від Алеша","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥞","time":"","rating":"","ingredients":"0.5 mlíka\nHrnek mouky hladké\nSůl , vanilkový cukr\nDva vajíčka\nolej (+-panak)","steps":"Vymichat\nDva vajíčka\nNa konec olej (+-panak)","fav":false},{"id":"family-mushroom-sauce","name":"Грибна підлива","category":"Інше","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🍄","time":"","rating":"","ingredients":"Гриби\nвода\n1 лавровий лист\n3 перця горошком\n3 духмяних перця\nтрішки солі\n1ст.л. муки\nмолоко (або вершки)\nмасло (за бажанням)\nлимонна кислота (за бажанням)","steps":"(половина двохлітрової каструлі)\nГриби почистити, порізати\nСкип'ятити і першу воду злити. До першої води, щоб гриби не чорніли , можна додати трохи лимонної кислоти. Гриби процідити. Вода має накрити гриби.\nГриби залити водою, дати 1 лавровий лист, 3 перця горошком ,3 духмяних перця і трішки солі.\nВарити ~15 хв на мал. вогні з накритою кришкою, час від часу помішувати\nДодати загущувач.\nЗагущувач - 1ст.л. муки добре розмішана з молоком. Замість молока можна використовувати вершки.\nПоварити хвилинку і вимкнути.\nРазом із загущувачем по бажанню можна додати масло","fav":false},{"id":"family-bramboracka","name":"Брамборачка","category":"Інше","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥣","time":"","rating":"","ingredients":"Чверть масла\nпорей\n5-6 зубів часника\nложку петрушки\nморква і селера\nдві ложки муки\nвода\nгриби і картопля\nч.л. майоранки\nмеленого перцю на кінчик ложки(ззаді)\n1 кубик масокс\nдва збиті яйця","steps":"Чверть масла, закипіло даємо порей і 5-6 зубів часника і ложку петрушки, бланшируємо 10 хв, потім морква і селера, бланшируємо10 хв, дві ложки муки , мішаєш, даємо трохи води додаєш гриби і картоплю і якщо треба долити води. Додати ч.л. майоранки і меленого перцю на кінчик ложки(ззаді), 1 кубик масокс. Варити поки картопля не буде готова. Як готова картопля, загустити двома збитими яйцями. Потрохи лити, помішуючи суп.","fav":false},{"id":"family-marinade","name":"Маринад для м'яса","category":"Інше","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🧂","time":"","rating":"","ingredients":"1/4 ч.л. меду\n1/4 ч.л. гірчиці\n1 ч.л. соєвого соусу\nСіль, перець до маринаду або вже до м'яса","steps":"Сіль, перець до маринаду або вже до м'яса","fav":false},{"id":"family-goulash","name":"Дідусевий гуляш","category":"Свинина","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🍲","time":"","rating":"","ingredients":"Vepřová plec/pečeně/kýta до 1 кг\nцибуля 2-3 шт.\nчервоний перець солодкий мелений\nцілий перець 3-4\nдухмяний 3-4\nтмін по-бажанню\nпів чайної майоранки\nсіль\nмасокс\n2 ст.л. муки\nвода","steps":"М'ясо на кубики, поперчити, обжарити на великому вогні і перекинути в каструлю\nНа тій пательні пожаримо, більше протушити цибулю 2-3 шт. До готової цибулі додати червоний перець солодкий мелений. Перемішати, додати трохи кип'ятку і дати до м'яса.\nДати цілий перець 3-4, духмяний 3-4, тмін по-бажанню, пів чайної майоранки, посолити, дати масокс. Тушити на малому вогні +- 40 хв\nЗагустити: 2 ст.л. муки піджарити чуток щоб була як кава з молоком, дати в кружку, лишити щоб остигла. Потім дати холодну воду щоб трохи вище муки була, десь чверть кружки і гарно розмішати. Коли гуляш вже буде готовий дати до нього цю муку, довести до кипіння і виключити вогонь","fav":false},{"id":"family-tiramisu","name":"Тірамісу","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🍮","time":"","rating":"","ingredients":"500 г маскарпоне\n5 яєць (білки та жовтки окремо)\n5 ст. ложок цукру\nПечиво савоярді (або інше бісквітне)\nКава (міцна, охолоджена)\nКакао для посипки\nЩіпка солі","steps":"Відділи білки від жовтків (яйця мають бути холодні). В білки додай щіпку солі і збий до піни. В окремій мисці збий жовтки з цукром, додай маскарпоне і добре перемішай. До цієї суміші додавай поступово збиті білки і перемішуй (не збивай міксером, бо зрідне як вода). Печиво вмочи в каву, виклади шаром і залий кремом. Зроби так декілька шарів і в кінці посип зверху какао. Постав в холодильник на ніч.","fav":false},{"id":"family-livance-noli","name":"Ліванці Нолі","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥞","time":"","rating":"","ingredients":"Noli дріжджі 2х\nЦукор +-3 ч.л.\nМолоко 2л\nЯйця 2х\nМука 1,5-2 кг","steps":"В миску дамо +- 3 ч.л. цукру, на них подрібнемо дріжджі (розітремо в руках), залиємо 0,5л теплого молока і залишимо на трохи. Потім дамо решту молока, два яйця і трохи замішаємо. Після всипаємо муку і поступово перемішуємо, щоб не було комочків. Даємо тісту піднятися 30-60хв\n\nПримітка: У джерелі цей варіант розміщений після «Ліванце» без окремого заголовка.","fav":false},{"id":"family-grated-pie","name":"Пиріг з тертого тіста","category":"Десерти","collection":"family","source":"Рецепти(2).docx • сімейний","status":"recipe","emoji":"🥧","time":"","rating":"","ingredients":"2 яйця\n150г цукру\n1 ч.л. солі\n100г масла/маргарину\n1 ч.л. розрихлювача\n350г муки","steps":"Збити 2 яйця, 150г цукру, 1 ч.л. солі.\nДодати 100г масла/маргарину і вимішати\nДодати 1 ч.л. розрихлювача у 350г муки, висипати до решти і місиш тісто. Дати в холодильник. Потім розділити на два, натерти на терці.\n170°С 30-40хв","fav":false},{"id":"coconut-chicken","name":"Курка в кокосових вершках","category":"Курятина","source":"Diet NP.docx","status":"recipe","emoji":"🥥","time":"","rating":"","ingredients":"Куряча грудка\nСіль, орегано, копчена паприка\nКокосові вершки\nБульйон\nТоматна паста\nЦибуля, часник, імбир","steps":"Приготуй бульйон. Курку приправ і обсмаж, відклади. Обсмаж дрібно порізані цибулю, часник та імбир. Додай бульйон, томатну пасту, кокосові вершки, приправи; провари 5–10 хв. Поверни курку та готуй ще 5–10 хв. Кількості в Word не вказані."},{"id":"khachapuri","name":"Хачапурі","category":"Інше","source":"Diet NP.docx","status":"recipe","emoji":"🧀","time":"30 хв у духовці","rating":"","ingredients":"Творог\nЯйця\nБорошно, розпушувач\nМоцарела лайт\nБалканський сир\nСіль","steps":"Відділи білки від жовтків. Збий творог, білки, борошно, розпушувач і сіль. Сформуй човники, випікай 25 хв при 180 °C. Додай сири та жовток, випікай ще 5 хв. Кількості в Word не вказані."},{"id":"alfredo","name":"Альфредо","category":"Курятина","source":"Diet NP.docx","status":"recipe","emoji":"🍝","time":"","rating":"","ingredients":"Курка\nЧасник, цибуля\nВершки, пармезан, твердий сир\nКонсервована кукурудза\nБульйон\nСпагеті або цукіні\nПриправи","steps":"Підготуй бульйон і воду для пасти. Приправлену курку обсмаж та відклади. Обсмаж цибулю й часник, додай вершки та твердий сир і прогрій до розчинення. Додай кукурудзу, пасту або цукіні, за потреби розведи бульйоном. Подавай із пармезаном."},{"id":"lasagne","name":"Традиційна лазанья болоньєзе","category":"Свинина","source":"What to cook.docx • каталог","status":"idea","emoji":"🍝","time":"","rating":"11/10","ingredients":"","steps":"У вихідному каталозі є назва та оцінка смаку; рецептури немає."},{"id":"salmon","name":"Запечений лосось із пармезаном та томатним рагу","category":"Риба","source":"What to cook.docx • каталог","status":"idea","emoji":"🐟","time":"","rating":"11/10","ingredients":"","steps":"У вихідному каталозі є назва, зображення та оцінка; точних кількостей та інструкції немає."},{"id":"butterchicken","name":"Курка в масляно-томатному соусі (Butter chicken)","category":"Курятина","source":"What to cook.docx • каталог","status":"idea","emoji":"🍛","time":"","rating":"","ingredients":"","steps":"У каталозі запропоновано гарнір: рис, коржі або хліб. Повної інструкції немає."},{"id":"risotto","name":"М’ясне різото зі спаржею і пармезаном","category":"Свинина","source":"What to cook.docx • каталог","status":"idea","emoji":"🍚","time":"1 год 30 хв / подвійна партія","rating":"","ingredients":"","steps":"У каталозі зазначено: 1 кг м’яса ≈ 9,5 порцій, вартість ≈ 60 Kč/порцію. Повного рецепта немає."}];
@@ -130,8 +200,8 @@ function difficultyField(r){
  const options=Array.from(difficultyLevels,([value,label])=>`<option value="${value}"${r.difficulty===value?' selected':''}>${label}</option>`).join('');
  return `<label class="field wide">Складність приготування<select name="difficulty"><option value="">Не вказано</option>${options}</select></label>`;
 }
-function recipeMeta(r){const parts=[];if(r.time)parts.push('⏱ '+esc(r.time));if(difficultyLevels.has(r.difficulty))parts.push('Складність — '+difficultyLevels.get(r.difficulty).toLowerCase());if(r.rating)parts.push('★ '+esc(r.rating)+'/10');if(priceLabel(r))parts.push('≈ '+esc(priceLabel(r))+' / рецепт');if(r.kcalPerServing)parts.push(esc(r.kcalPerServing)+' ккал / порція');return parts.length?`<div class="recipe-meta">${parts.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
-function render(){const q=$('q').value.trim().toLocaleLowerCase(),category=$('category').value,collection=$('collection').value,status=$('status').value;const matches=records.filter(r=>(!r.variantOf||!!q||status==='fav')&&(collection==='all'||r.collection===collection)&&(category==='all'||r.category===category)&&(status==='all'||r.fav)&&[r.name,r.category,r.source,r.ingredients,r.steps,r.notes,r.variationLabel].join(' ').toLocaleLowerCase().includes(q));$('statAll').textContent=records.length;$('statFav').textContent=records.filter(r=>r.fav).length;$('cards').className='cards'+(view==='list'?' list':'');$('gridBtn').classList.toggle('sel',view==='grid');$('listBtn').classList.toggle('sel',view==='list');$('gridBtn').setAttribute('aria-pressed',view==='grid');$('listBtn').setAttribute('aria-pressed',view==='list');$('cards').innerHTML=matches.length?matches.map(r=>`<article class="recipe" data-open="${esc(r.id)}" tabindex="0" role="button"><div class="recipeart" aria-hidden="true">${safePhoto(r.photo)?`<img class="recipe-photo-thumb" src="${esc(safePhoto(r.photo))}" alt="">`:esc(r.emoji||'🍽️')}</div><div class="recipeinfo"><div><h3>${esc(r.name)}</h3>${!r.variantOf&&groupVariants(r).length>1?`<small style="color:var(--muted)">↳ ${groupVariants(r).length-1} варіацій</small>`:""}</div><div><span class="tag">${esc(collectionLabels[r.collection]||'Гурман')}</span> <span class="tag">${esc(r.category)}</span> <button class="star" data-fav="${esc(r.id)}" title="Обране" aria-label="Обране">${r.fav?'★':'☆'}</button></div></div></article>`).join(''):'<div class="empty">За такими фільтрами нічого не знайдено.</div>'}function showModal(title,body){document.querySelector('#modal .dialog').classList.remove('recipe-detail-dialog');$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show')};function closeModal(){$('modal').classList.remove('show')};// Presentation helpers: use original stored content without rewriting instructions.
+function recipeMeta(r){const parts=[];if(totalOf(r)||r.time)parts.push('⏱ '+esc(totalOf(r)?duration(totalOf(r)):r.time));if(numF(r.activeMinutes))parts.push('Активно · '+duration(numF(r.activeMinutes)));if(difficultyLevels.has(r.difficulty))parts.push('Складність — '+difficultyLevels.get(r.difficulty).toLowerCase());if(taste(r)!==null)parts.push('★ '+taste(r)+'/10');if(priceLabel(r))parts.push('≈ '+esc(priceLabel(r))+' / рецепт');return parts.length?`<div class="recipe-meta">${parts.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+function render(){const matches=resultsF();$('statAll').textContent=records.length;$('statFav').textContent=records.filter(r=>r.fav).length;$('cards').className='cards'+(view==='list'?' list':'');$('gridBtn').classList.toggle('sel',view==='grid');$('listBtn').classList.toggle('sel',view==='list');$('gridBtn').setAttribute('aria-pressed',view==='grid');$('listBtn').setAttribute('aria-pressed',view==='list');$('cards').innerHTML=matches.length?matches.map(r=>`<article class="recipe" data-open="${esc(r.id)}" tabindex="0" role="button"><div class="recipeart" aria-hidden="true">${safePhoto(r.photo)?`<img class="recipe-photo-thumb" src="${esc(safePhoto(r.photo))}" alt="">`:esc(r.emoji||'🍽️')}</div><div class="recipeinfo"><div><h3>${esc(r.name)}</h3>${summaryF(r)}${!r.variantOf&&groupVariants(r).length>1?`<small style="color:var(--muted)">↳ ${groupVariants(r).length-1} варіацій</small>`:""}</div><div><span class="tag">${esc(collectionLabels[r.collection]||'Гурман')}</span> ${badgeList(r)} <button class="star" data-fav="${esc(r.id)}" title="Обране" aria-label="Обране">${r.fav?'★':'☆'}</button></div></div></article>`).join(''):'<div class="empty">За такими фільтрами нічого не знайдено.</div>'}function showModal(title,body){document.querySelector('#modal .dialog').classList.remove('recipe-detail-dialog');$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show')};function closeModal(){$('modal').classList.remove('show')};// Presentation helpers: use original stored content without rewriting instructions.
 const BASKET_ICON='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h22l-2.8 12.5H11.8L9 17.5Z"/><path d="M14 17.5c.7-3.1 2.9-5 6-5s5.3 1.9 6 5"/></svg>';
 const POT_ICON='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 12.5h11"/><path d="M19.8 12.5V10.2"/><circle cx="20" cy="9.2" r="1.1" fill="currentColor" stroke="currentColor"/><path d="M9.5 16.5h21"/><path d="M11 16.5v10.5a3.5 3.5 0 0 0 3.5 3.5h11A3.5 3.5 0 0 0 29 27V16.5"/><path d="M7.5 19.5H11"/><path d="M29 19.5h3.5"/></svg>';
 function ingredientParts(raw){
@@ -166,9 +236,9 @@ let foodCatalogue=[];
 let catalogueReady=false;
 async function refreshFoodCatalogue(){
  if(!cloudClient||!cloudUser)throw Error('Потрібен вхід у FerentsOS');
- const {data,error}=await cloudClient.from('food_products').select('id,name,kcal,unit_basis').order('name');
+ const {data,error}=await cloudClient.from('food_products').select('*').order('name');
  if(error)throw error;
- foodCatalogue=data||[];catalogueReady=true;
+ foodCatalogue=data||[];productMap=new Map(foodCatalogue.map(p=>[p.id,p]));available=true;catalogueReady=true;
 }
 function productLabel(it){
  if(it.productId){const p=foodCatalogue.find(p=>p.id===it.productId);return p?'✓ З бази: '+p.name:'⚠ Продукт не знайдено в базі — вибери знову';}
@@ -184,18 +254,16 @@ function structuredBlock(r,isLegacy){
 }
 function renderEditor(r,kind,warning=''){
  const legacy=kind==='legacy';
- const categoryOptions=['Курятина','Свинина','Риба','Десерти','Інше'].map(x=>`<option ${r.category===x?'selected':''}>${x}</option>`).join('');
  const collectionOptions=Object.entries(collectionLabels).map(([key,label])=>`<option value="${key}" ${r.collection===key?'selected':''}>${label}</option>`).join('');
  const selector=legacy?`<div class="field wide"><div class="ingredient-editor structured-warning">Цей старий рецепт збережений як текст. Для перерахунку порцій його треба перевірити та структурувати вручну. Поки ти цього не зробиш, оригінальні інгредієнти залишаться без змін.<div style="margin-top:10px"><button class="ghost" type="button" id="enableStructured">Перейти до структурованих інгредієнтів</button></div></div></div>`:'';
  const current=structuredItems(r);
- return `<form id="recipeForm" class="formgrid"><label class="field wide">Назва страви<input name="name" required maxlength="140" value="${esc(r.name)}"></label><label class="field">Категорія<select name="category">${categoryOptions}</select></label><label class="field">Колекція<select name="collection">${collectionOptions}</select></label><input type="hidden" name="status" value="recipe"><div class="editor-section-label">Деталі рецепта (необов'язково)</div>
+ return `<form id="recipeForm" class="formgrid"><label class="field wide">Назва страви<input name="name" required maxlength="140" value="${esc(r.name)}"></label><label class="field">Колекція<select name="collection">${collectionOptions}</select></label>${difficultyField(r).replace("field wide","field")}${classificationFields(r)}<input type="hidden" name="status" value="recipe"><div class="editor-section-label">Деталі рецепта (необов'язково)</div>
  <label class="field">Джерело / автор<input name="source" value="${esc(r.source||'')}"></label>
  <label class="field">Посилання на оригінал<input name="sourceUrl" type="url" placeholder="https://..." value="${esc(r.sourceUrl||'')}"></label>
  <label class="field">Іконка страви<input name="emoji" maxlength="8" value="${esc(r.emoji||'')}"></label>
- <label class="field">Загальний час приготування<input name="time" placeholder="Наприклад, 45 хв" value="${esc(r.time||'')}"></label>${difficultyField(r)}
- <label class="field">Оцінка смаку (1–10)<input name="rating" type="text" placeholder="Наприклад, 8 (1–10)" value="${esc(r.rating||'')}"></label>
+ ${extraFields(r)}
  <label class="field">Орієнтовна ціна за всю страву (Kč)<input name="estimatedPrice" type="number" min="0" step="0.01" placeholder="Наприклад, 180" value="${esc(r.estimatedPrice??'')}"></label>
- <label class="field">Калорійність однієї порції (ккал)<input name="kcalPerServing" type="number" min="0" step="1" placeholder="Якщо відомо" value="${esc(r.kcalPerServing??'')}"></label>
+ <label class="field">Калорійність однієї порції (ккал)<input name="kcalPerServing" type="number" min="0" step="1" placeholder="Порожньо — автоматичний розрахунок" value="${esc(r.kcalPerServing??'')}"></label>
  <label class="field">Позначка варіації<input name="variationLabel" placeholder="High Protein / Light / інша" value="${esc(r.variationLabel||'')}" ${r.variantOf?'':'disabled'}></label>
  <div class="field wide"><label for="photoUpload">Фото готової страви (файл або URL)</label><input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp"><input id="photoUrl" type="url" placeholder="Або встав посилання на фото (https://...)" value="${esc(safePhoto(r.photo).startsWith('data:')?'':safePhoto(r.photo))}" style="margin-top:8px"><div id="photoPreview">${safePhoto(r.photo)?`<img class="editor-photo-preview" src="${esc(safePhoto(r.photo))}" alt="Фото рецепта">`:''}</div><button id="removePhoto" type="button" class="ghost" style="margin-top:6px">Прибрати фото</button><small style="display:block;color:var(--muted)">Завантажене фото стискається та зберігається разом із рецептом у Supabase. Максимум 8 МБ до стискання.</small></div>
  <label class="field wide">Власні примітки<textarea name="notes" rows="3" placeholder="Що змінити наступного разу, як подавати, що сподобалось...">${esc(r.notes||'')}</textarea></label>
@@ -218,7 +286,7 @@ function detail(id){
  const related=variants.length>1?`<div class="recipe-variations"><h3>Варіації цієї страви</h3>${variants.map(v=>`<button type="button" data-open-variation="${esc(v.id)}" class="recipe-variation ${v.id===r.id?'active':''}">${esc(v.id===original.id?'Оригінал':v.variationLabel||'Варіація')} · ${esc(v.name)}</button>`).join('')}</div>`:'';
  const link=/^https?:\/\//i.test(String(r.sourceUrl||''))?`<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">Відкрити оригінальний рецепт ↗</a>`:'';
  const photo=safePhoto(r.photo)?`<img class="recipe-photo" src="${esc(safePhoto(r.photo))}" alt="Фото страви">`:'';
- showModal('Картка рецепта',`<div class="recipe-detail-intro"><div class="recipe-chips"><span class="recipe-chip">${esc(collectionLabels[r.collection]||'Гурман')}</span><span class="recipe-chip">${esc(r.category)}</span></div><h2>${esc(r.emoji||'🍽️')} ${esc(r.name)}</h2><p class="muted">Рецепт${r.variantOf?' · '+esc(r.variationLabel||'Варіація'):''}</p>${recipeMeta(r)}${photo}${link?`<p>${link}</p>`:''}${r.notes?`<p style="white-space:pre-wrap"><strong>Мої примітки:</strong> ${esc(r.notes)}</p>`:''}</div>${related}${portionSelector}${priceLabel(r)&&portionNumber(r.baseServings)?`<p class="muted">≈ ${esc(priceLabel(r))} за ${esc(r.baseServings)} порцій${Number(r.baseServings)>0?' · ≈ '+esc(new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(Number(r.estimatedPrice)/Number(r.baseServings)))+' Kč/порцію':''}</p>`:''}${section(BASKET_ICON,'Інгредієнти',listing,ingredients.length?progress:'')}${section(POT_ICON,'Приготування',timeline)}${r.variantText?`<aside class="variant-note"><strong>${esc(r.variantTitle||'Альтернативний варіант')}</strong><div class="steps">${esc(r.variantText)}</div></aside>`:''}<div class="actions">${items&&items.length&&portionNumber(r.baseServings)?`<button type="button" class="primary" id="addRecipeToShop">🛒 До покупок</button>`:`<span class="muted" style="font-size:12px;margin-right:auto">Для покупок заповни структуровані інгредієнти й базові порції</span>`}<button class="ghost" id="createVariation">＋ Створити варіацію</button><button class="ghost" data-edit="${esc(r.id)}">✎ Редагувати</button><button class="ghost" data-delete="${esc(r.id)}">Видалити</button><button class="primary" id="modalCloseAction">Готово</button></div>`);
+ showModal('Картка рецепта',`<div class="recipe-detail-intro"><div class="recipe-chips"><span class="recipe-chip">${esc(collectionLabels[r.collection]||'Гурман')}</span>${badgeList(r,true)}</div><h2>${esc(r.emoji||'🍽️')} ${esc(r.name)}</h2><p class="muted">Рецепт${r.variantOf?' · '+esc(r.variationLabel||'Варіація'):''}</p>${recipeMeta(r)}${nutritionText(r)}${photo}${link?`<p>${link}</p>`:''}${r.notes?`<p style="white-space:pre-wrap"><strong>Мої примітки:</strong> ${esc(r.notes)}</p>`:''}</div>${related}${portionSelector}${priceLabel(r)&&portionNumber(r.baseServings)?`<p class="muted">≈ ${esc(priceLabel(r))} за ${esc(r.baseServings)} порцій${Number(r.baseServings)>0?' · ≈ '+esc(new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(Number(r.estimatedPrice)/Number(r.baseServings)))+' Kč/порцію':''}</p>`:''}${section(BASKET_ICON,'Інгредієнти',listing,ingredients.length?progress:'')}${section(POT_ICON,'Приготування',timeline)}${r.variantText?`<aside class="variant-note"><strong>${esc(r.variantTitle||'Альтернативний варіант')}</strong><div class="steps">${esc(r.variantText)}</div></aside>`:''}<div class="actions">${items&&items.length&&portionNumber(r.baseServings)?`<button type="button" class="primary" id="addRecipeToShop">🛒 До покупок</button>`:`<span class="muted" style="font-size:12px;margin-right:auto">Для покупок заповни структуровані інгредієнти й базові порції</span>`}<button class="ghost" id="createVariation">＋ Створити варіацію</button><button class="ghost" data-edit="${esc(r.id)}">✎ Редагувати</button><button class="ghost" data-delete="${esc(r.id)}">Видалити</button><button class="primary" id="modalCloseAction">Готово</button></div>`);
  document.querySelector('#modal .dialog').classList.add('recipe-detail-dialog');
 }
 async function editor(id){
@@ -233,7 +301,7 @@ async function createVariation(baseId){
  const base=records.find(x=>x.id===baseId);if(!base)return;
  try{await refreshFoodCatalogue()}catch(err){alert('Не вдалося завантажити продукти: '+err.message);return}
  const root=variantRoot(base);pendingVariantOf=root.id;editing=null;
- const r={...structuredClone(base),name:root.name+' — High Protein',variationLabel:'High Protein',variantOf:root.id,rating:'',notes:'',estimatedPrice:'',photo:'',fav:false};
+ const r={...structuredClone(base),name:root.name+' — High Protein',variationLabel:'High Protein',variantOf:root.id,rating:'',notes:'',estimatedPrice:'',kcalPerServing:'',photo:'',fav:false};
  editorPhotoData='';showModal('Нова варіація рецепта',renderEditor(r,Array.isArray(r.ingredientItems)?'structured':'legacy'));
 }
 $('cards').addEventListener('click',e=>{const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();const r=records.find(x=>x.id===fav.dataset.fav);if(r){r.fav=!r.fav;save();render()}return}const card=e.target.closest('[data-open]');if(card)detail(card.dataset.open)});$('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.recipe')){e.preventDefault();detail(e.target.dataset.open)}});$('modalBody').addEventListener('input',e=>{
@@ -328,7 +396,7 @@ $('modalBody').addEventListener('change',async e=>{
 $('modalBody').addEventListener('click',e=>{if(e.target.id==='removePhoto'){editorPhotoData='';if($('photoUrl'))$('photoUrl').value='';if($('photoPreview'))$('photoPreview').innerHTML=''}});
 $('modalBody').addEventListener('change',e=>{if(!e.target.matches('[data-ingredient-check]'))return;const all=[...$('modalBody').querySelectorAll('[data-ingredient-check]')];const count=all.filter(x=>x.checked).length;const label=$('ingredientProgressText'),bar=$('ingredientProgressBar');if(label)label.textContent=`${count} із ${all.length} підготовлено`;if(bar)bar.style.width=(all.length?(count/all.length*100):0)+'%';e.target.closest('.recipe-ingredient')?.classList.toggle('checked',e.target.checked)});
 $('modalBody').addEventListener('click',e=>{if(e.target.closest('#ingredientReset')){const all=[...$('modalBody').querySelectorAll('[data-ingredient-check]')];all.forEach(x=>{x.checked=false;x.closest('.recipe-ingredient')?.classList.remove('checked')});const label=$('ingredientProgressText'),bar=$('ingredientProgressBar');if(label)label.textContent=`0 із ${all.length} підготовлено`;if(bar)bar.style.width='0%';}});
-$('modalBody').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)editor(edit.dataset.edit);if(del){if(records.some(x=>x.variantOf===del.dataset.delete)){alert('Спочатку видали або перенеси варіації цього рецепта, щоб не розірвати зв’язки.');return}if(confirm('Видалити цей рецепт?')){records=records.filter(r=>r.id!==del.dataset.delete);save();render();closeModal()}}if(e.target.id==='modalCloseAction'||e.target.id==='cancelEdit')closeModal()});$('modalBody').addEventListener('submit',async e=>{if(e.target.id!=='recipeForm')return;e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.name=data.name.trim();if(!data.name)return toast('Вкажи назву');
+$('modalBody').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)editor(edit.dataset.edit);if(del){if(records.some(x=>x.variantOf===del.dataset.delete)){alert('Спочатку видали або перенеси варіації цього рецепта, щоб не розірвати зв’язки.');return}if(confirm('Видалити цей рецепт?')){records=records.filter(r=>r.id!==del.dataset.delete);save();render();closeModal()}}if(e.target.id==='modalCloseAction'||e.target.id==='cancelEdit')closeModal()});$('modalBody').addEventListener('submit',async e=>{if(e.target.id!=='recipeForm')return;e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.name=data.name.trim();if(!data.name)return toast('Вкажи назву');if(!readExtra(e.target,data,records.find(r=>r.id===editing)||{}))return;
  data.photo=safePhoto(editorPhotoData);delete data.photoUrl;
  if(data.estimatedPrice!=null&&data.estimatedPrice!==''&&(!Number.isFinite(Number(data.estimatedPrice))||Number(data.estimatedPrice)<0))return alert('Ціна має бути невід’ємним числом');
  if(data.rating!==''&&(!/^(?:10(?:[.,]0)?|[1-9](?:[.,][05])?)$/.test(data.rating)) && data.rating!==String((editing?records.find(r=>r.id===editing)?.rating:null)||''))return alert('Нова оцінка має бути від 1 до 10, з кроком 0,5');
@@ -355,8 +423,8 @@ $('modalBody').addEventListener('click',e=>{const edit=e.target.closest('[data-e
     let known=foodCatalogue.find(p=>p.name.toLocaleLowerCase('uk-UA')===key);
     if(known){if(!confirm('Продукт «'+known.name+'» уже є в базі. Використати його замість створення нового?'))throw Error('Збереження скасовано');item.productId=known.id;item.name=known.name;item.pendingProduct=false;continue}
     if(newByName.has(key)){item.productId=newByName.get(key);item.pendingProduct=false;continue}
-    const {data:created,error}=await cloudClient.from('food_products').insert({user_id:cloudUser.id,name:item.name,unit_basis:'g',kcal:null,auto_created:true}).select('id,name,kcal,unit_basis').single();
-    if(error)throw error;foodCatalogue.push(created);item.productId=created.id;item.pendingProduct=false;newByName.set(key,created.id);
+    const {data:created,error}=await cloudClient.from('food_products').insert({user_id:cloudUser.id,name:item.name,unit_basis:'g',kcal:null,auto_created:true}).select('*').single();
+    if(error)throw error;foodCatalogue.push(created);productMap.set(created.id,created);item.productId=created.id;item.pendingProduct=false;newByName.set(key,created.id);
    }
   }catch(err){alert('Не вдалося створити продукт: '+(err.message||err));if(submit)submit.disabled=false;return}
   data.ingredientItems=ingredientItems;
@@ -392,9 +460,325 @@ $('modalBody').addEventListener('submit',async e=>{
 function showImportedEditor(r,warning){
  editorPhotoData='';pendingVariantOf='';
  editing=null;
- showModal('Перевірка імпортованого рецепта',`<div class="importhint">Перевір назву, усі кількості та інструкції за оригіналом перед збереженням. ${esc(warning)}</div><form id="recipeForm" class="formgrid"><label class="field wide">Назва страви<input name="name" required maxlength="140" value="${esc(r.name)}"></label><label class="field">Категорія<select name="category">${['Курятина','Свинина','Риба','Десерти','Інше'].map(x=>`<option ${r.category===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="field">Колекція<select name="collection">${Object.entries(collectionLabels).map(([key,label])=>`<option value="${key}" ${r.collection===key?'selected':''}>${label}</option>`).join('')}</select></label><input type="hidden" name="status" value="recipe"><label class="field">Джерело<input name="source" value="${esc(r.source)}"></label><label class="field">Іконка<input name="emoji" value="${esc(r.emoji)}"></label><label class="field">Час<input name="time" value="${esc(r.time)}"></label>${difficultyField(r)}<label class="field">Оцінка<input name="rating" value=""></label><label class="field wide">Інгредієнти (один на рядок)<textarea name="ingredients">${esc(r.ingredients)}</textarea></label><label class="field wide">Приготування<textarea name="steps">${esc(r.steps)}</textarea></label><div class="actions" style="grid-column:1/-1"><button type="button" class="ghost" id="cancelEdit">Скасувати</button><button type="submit" class="primary">Зберегти у Supabase</button></div></form>`);
+ showModal('Перевірка імпортованого рецепта',`<div class="importhint">${esc(warning||'Перевір дані перед збереженням.')}</div>`+renderEditor({...r,sourceUrl:r.source},'legacy'));
 }
-$('addBtn').onclick=()=>editor(null);['q','collection','category','status'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('gridBtn').onclick=()=>{view='grid';localStorage.setItem(VIEW,view);render()};$('listBtn').onclick=()=>{view='list';localStorage.setItem(VIEW,view);render()};$('themeSideRecipes').onclick=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('ferentsos_theme',document.documentElement.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('ferentsos_theme')==='dark')document.documentElement.classList.add('dark');function exportData(){const blob=new Blob([JSON.stringify({format:'FerentsOS-recipes-v1',exportedAt:new Date().toISOString(),recipes:records},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ferentsos-recipes-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Резервну копію завантажено')};$('exportBtn').onclick=exportData;$('exportMobile').onclick=exportData;$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='FerentsOS-recipes-v1'||!Array.isArray(data.recipes)||!data.recipes.every(r=>r&&typeof r.name==='string'&&typeof r.id==='string'))throw Error('Формат не підтримується');if(!confirm('Замінити поточні рецепти імпортованими? Спершу експортуй свої дані.'))return;records=data.recipes.map(normalizeCollection).filter(r=>!['family-pie-nopowder','family-livance'].includes(r.id)).map(r=>{const c=SEED.find(x=>x.id===r.id);return {...r,...(c&&namesForMigration(r,c))}});save();render();toast('Імпорт завершено. Дані передаються в Supabase')}catch(err){alert('Помилка імпорту: '+err.message)}finally{e.target.value=''}};render();
+// Recipe library: IDs are permanent. Names are editable.
+const titles={dish:'Тип страви',main:'Основний продукт',cuisine:'Кухня',method:'Спосіб приготування',occasion:'Нагода',diet:'Особливості харчування'};
+const initialNames={
+ dish:'Сніданки|Закуски|Супи|Основні страви|Гарніри|Салати|Соуси|Десерти|Випічка|Напої|Заготовки',
+ main:"Курятина|Індичка|Свинина|Яловичина|Інше м’ясо|Риба|Морепродукти|Яйця|Молочні продукти|Овочі|Фрукти|Макаронні вироби|Крупи|Бобові|Інше",
+ cuisine:'Українська|Чеська|Італійська|Французька|Американська|Мексиканська|Індійська|Китайська|Японська|Грецька|Іспанська|Інша',
+ method:'Варіння|Смаження|Запікання|Тушкування|Гриль|На парі|Аерогриль|Без термічної обробки',
+ occasion:'На щодень|Святковий стіл|Для гостей|Романтична вечеря|Вечірка|Пікнік|Різдво|Великдень|На кілька днів (Meal Prep)',
+ diet:'High Protein|Низькокалорійне|Низьковуглеводне|Вегетаріанське|Веганське|Без глютену|Без лактози'
+};
+const keys=Object.keys(titles),defaults=()=>({dict:Object.fromEntries(keys.map(k=>[k,initialNames[k].split('|').map((name,i)=>({id:k+'-'+i,name}))])),saved:[]});
+let prefs=defaults(),revision=0,prefsReady=false,writing=false,units=[],productMap=new Map(),dates=new Map();
+const fields={total:'Загальний час, хв',active:'Активний час, хв',rating:'Оцінка смаку',price:'Ціна, Kč',kcal:'Калорійність, ккал',protein:'Білки, г',fat:'Жири, г',carbs:'Вуглеводи, г',fiber:'Клітковина, г'};
+const nutrientKeys=['kcal','protein','fat','carbs','fiber'];
+const missing={anyGap:'Будь-яка прогалина',total:'Загальний час',active:'Активний час',price:'Ціна за порцію',rating:'Оцінка смаку',photo:'Фото',difficulty:'Складність',kcal:'Калорійність',link:'Прив’язка продуктів',nutrition:'БЖВ або клітковина',dish:'Тип страви',main:'Основний продукт',review:'Старі значення для перевірки'};
+const normF=x=>String(x??'').trim().toLocaleLowerCase('uk-UA');
+function numF(x){const s=String(x??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)&&Number.isFinite(+s)?+s:null}
+function parseMinutes(x){
+ const s=normF(x).replace(/\s+/g,' ');
+ if(['півгодини','пів години'].includes(s))return 30;
+ const m=s.match(/^(?:(\d+)\s*(?:год(?:ина|ини|ин)?\.?|hod\.?|h)\s*)?(?:(\d+)\s*(?:хв(?:илина|илини|илин)?\.?|min\.?|m))?$/i)||s.match(/^pt(?:(\d+)h)?(?:(\d+)m)?$/i);
+ if(!m||(!m[1]&&!m[2])||(m[1]&&+m[2]>=60))return null;
+ return (Number(m[1]||0)*60+Number(m[2]||0))||null
+}
+const duration=n=>[n>=60?Math.floor(n/60)+' год':'',n%60?n%60+' хв':''].filter(Boolean).join(' ');
+const totalOf=r=>numF(r.totalMinutes)||parseMinutes(r.time);
+const taste=r=>{const n=numF(String(r.rating??'').replace(/\s*\/\s*10$/,''));return n>=1&&n<=10&&Number.isInteger(2*n)?n:null};
+function tagsOf(r,k){
+ if(Array.isArray(r.classification?.[k]))return r.classification[k].filter(id=>typeof id==='string');
+ if(k==='main'||k==='dish'){const i=initialNames[k].split('|').indexOf(r.category);if(i>=0&&r.category!=='Інше')return [k+'-'+i]}
+ return []
+}
+const titleOf=(k,id)=>prefs.dict[k].find(o=>o.id===id)?.name||'Без назви';
+function labelsOf(r,groups=keys){return groups.flatMap(k=>tagsOf(r,k).map(id=>titleOf(k,id)))}
+const badgeList=(r,full=false)=>labelsOf(r,full?keys:['dish','main']).slice(0,full?100:2).map(x=>`<span class="${full?'recipe-chip':'tag'}">${esc(x)}</span>`).join(' ');
+function unitF(v){
+ const u=normF(v).replace(/\s+/g,'').replace(/\.$/,'');
+ if(['г','гр','g','gram'].includes(u))return ['g',1];
+ if(['кг','kg'].includes(u))return ['g',1000];
+ if(['мл','ml'].includes(u))return ['ml',1];
+ if(['л','l'].includes(u))return ['ml',1000];
+ return [u,1]
+}
+function factorF(it,p){
+ const n=numF(it.quantity);if(!p||n===null||!normF(it.unit))return null;
+ const [u,m]=unitF(it.unit);
+ if(u===p.unit_basis)return n*m/100;
+ const rule=units.find(c=>c.product_id===p.id&&normF(c.unit).replace(/\.$/,'')===normF(it.unit).replace(/\.$/,''));
+ return numF(rule?.amount_in_basis)>0?n*Number(rule.amount_in_basis)/100:null
+}
+function analyze(r){
+ const a=structuredItems(r)||[],portion=numF(r.baseServings),cost=numF(r.estimatedPrice);
+ const lines=a.map(it=>{const p=productMap.get(it.productId);return {p,f:factorF(it,p)}});
+ const complete=!!a.length&&lines.every(l=>l.p);
+ const values={total:totalOf(r),active:numF(r.activeMinutes)||null,price:portion&&cost!==null?cost/portion:null,rating:taste(r)};
+ for(const k of nutrientKeys){
+  values[k]=portion&&complete&&lines.every(({p,f})=>f!==null&&numF(p[k])!==null)?lines.reduce((s,{p,f})=>s+f*numF(p[k]),0)/portion:null
+ }
+ const manual=numF(r.kcalPerServing);if(manual!==null)values.kcal=manual;
+ const tags=Object.fromEntries(keys.map(k=>[k,tagsOf(r,k)]));
+ const gaps=Object.keys(fields).filter(k=>values[k]===null);
+ if(!complete)gaps.push('link');
+ if(!safePhoto(r.photo))gaps.push('photo');
+ if(!difficultyLevels.has(r.difficulty))gaps.push('difficulty');
+ if(nutrientKeys.slice(1).some(k=>values[k]===null))gaps.push('nutrition');
+ for(const k of ['dish','main'])if(!tags[k].length)gaps.push(k);
+ if((r.time&&!values.total)||(r.rating&&values.rating===null))gaps.push('review');
+ if(gaps.some(k=>Object.hasOwn(missing,k)))gaps.push('anyGap');
+ return {r,values,manual,complete,ids:new Set(a.map(i=>i.productId).filter(Boolean)),tags:{...tags,collection:[r.collection],difficulty:[r.difficulty],missing:gaps},text:normF([r.name,r.source,r.ingredients,r.steps,r.notes,r.variationLabel,...labelsOf(r),...lines.map(l=>l.p?.name)].join(' '))}
+}
+function nutritionText(r){
+ const {values:v,manual}=analyze(r);
+ const chips=nutrientKeys.map((k,i)=>v[k]===null?'':i===0?formatPortionNumber(v[k])+' ккал'+(manual!==null?' (вручну)':''):fields[k].split(',')[0]+' '+formatPortionNumber(v[k])+' г').filter(Boolean);
+ return `<div class="nutri"><strong>На порцію</strong> · ${chips.join(' · ')||'Даних поки немає'}${chips.length<5?'<small>Неповні дані. Перевір порції, вагу, прив’язку продуктів і їхню поживну цінність.</small>':''}</div>`
+}
+function timeField(k,label,n){
+ return `<fieldset class="clockF field"><legend>${label}</legend>${['год','хв'].map((u,i)=>`<label><input type="number" min="0" ${i?'max="59"':''} step="1" name="${k}${i}" value="${n?(i?n%60:Math.floor(n/60)):''}" placeholder="0" aria-label="${label}, ${u}">${u}</label>`).join('')}</fieldset>`
+}
+function classificationFields(r){
+ return `<div class="field wide taxonomy"><strong>Класифікація</strong><small>Можна обрати кілька пунктів. Для кухні — один.</small>${keys.map(k=>{
+ const ids=tagsOf(r,k);
+ const opts=prefs.dict[k].filter(o=>!o.hidden||ids.includes(o.id));
+ for(const id of ids)if(!opts.some(o=>o.id===id))opts.push({id,name:'Без назви · '+id});
+ return `<details><summary>${titles[k]} <span data-summary>${esc(ids.map(id=>titleOf(k,id)).join(', ')||'Вибрати')}</span></summary><div class="picks">${(k==='cuisine'?[{id:'',name:'Не вказано'},...opts]:opts).map(o=>`<label><input type="${k==='cuisine'?'radio':'checkbox'}" name="tag_${k}" value="${esc(o.id)}" ${ids.includes(o.id)||(!o.id&&!ids.length)?'checked':''}><span>${esc(o.name)}</span></label>`).join('')}</div></details>`
+ }).join('')}</div>`
+}
+function extraFields(r){
+ const t=totalOf(r),rating=taste(r);
+ return timeField('tot','Загальний час',t)+timeField('act','Активний час',numF(r.activeMinutes))+
+ (r.time&&!t?`<small class="wide field"><input type="hidden" name="unparsedTime" value="${esc(r.time)}">Уточни час вручну. Оригінал збережено — ${esc(r.time)}</small>`:'')+
+ `<label class="field">Оцінка смаку (1–10)<input type="number" step="0.5" min="1" max="10" name="rating" value="${rating??''}" placeholder="Наприклад, 8,5">${r.rating&&rating===null?'<small>Уточни попередню оцінку — '+esc(r.rating)+'</small>':''}</label>`
+}
+function readExtra(form,d,old){
+ const fd=new FormData(form);
+ d.classification={};
+ for(const k of keys){d.classification[k]=fd.getAll('tag_'+k).filter(Boolean);delete d['tag_'+k]}
+ d.category=labelsOf(d,['main','dish'])[0]||'Інше';
+ const minute=k=>{const v=60*Number(d[k+'0'])+Number(d[k+'1']);delete d[k+'0'];delete d[k+'1'];return v||null};
+ d.totalMinutes=minute('tot');d.activeMinutes=minute('act');
+ if(d.activeMinutes&&d.totalMinutes&&d.activeMinutes>d.totalMinutes){alert('Активний час не може перевищувати загальний.');return false}
+ if(d.unparsedTime)d.originalTime=d.unparsedTime;
+ d.time=d.totalMinutes?duration(d.totalMinutes):(d.unparsedTime||(!totalOf(old)?old.time||'':''));delete d.unparsedTime;
+ if(old.rating&&taste(old)===null){d.originalRating=old.rating;if(!d.rating)d.rating=old.rating}
+ if(!old.id)d.createdAt=new Date().toISOString();
+ return true
+}
+$('modalBody').addEventListener('change',e=>{
+ const det=e.target.closest('.taxonomy details');if(det)det.querySelector('[data-summary]').textContent=Array.from(det.querySelectorAll('input:checked')).filter(i=>i.value).map(i=>i.nextElementSibling.textContent).join(', ')||'Вибрати'
+});
+
+const blankF=()=>({groups:{},ranges:{},include:[],exclude:[],home:[],any:false,fav:false});
+let applied=blankF(),draft,cacheF=[],shuffle=new Map(),available=true,unitReady=true;
+const sortNames={default:'Як у книзі',name:'За абеткою',newest:'Спочатку нові',rating:'Найсмачніші',total:'Найшвидші',active:'Менше роботи',price:'Дешевші за порцію',kcal:'Менше калорій',protein:'Більше білка',difficulty:'Легші спочатку',random:'Випадковий порядок'};
+const groupTitles={collection:'Колекція',...titles,difficulty:'Складність',missing:'Потребує доповнення'};
+const ingLabels={include:'Має містити',exclude:'Без продуктів',home:'Є вдома'};
+function optionsF(k){
+ if(keys.includes(k))return prefs.dict[k].map(o=>[o.id,o.name+(o.hidden?' · архів':'')]);
+ if(k==='difficulty')return [...difficultyLevels];
+ return Object.entries(k==='collection'?collectionLabels:missing)
+}
+function matchesF(x,s,skip=''){
+ if(s.fav&&!x.r.fav)return false;
+ for(const [k,ids] of Object.entries(s.groups)){
+  if(k===skip||!ids.length)continue;
+  if(!ids.some(id=>x.tags[k].includes(id)))return false
+ }
+ for(const [k,[a,b]] of Object.entries(s.ranges)){
+  const v=x.values[k];if(v===null||(a!==null&&v<a)||(b!==null&&v>b))return false
+ }
+ if(s.include.length&&!s.include[s.any?'some':'every'](id=>x.ids.has(id)))return false;
+ if(s.exclude.length&&(!x.complete||s.exclude.some(id=>x.ids.has(id))))return false;
+ if(s.home.length&&(!x.complete||![...x.ids].every(id=>s.home.includes(id))))return false;
+ return true
+}
+function activeF(s){return s.fav||Object.values(s.groups).some(a=>a.length)||Object.keys(s.ranges).length||Object.keys(ingLabels).some(k=>s[k].length)}
+function baseF(list,s){
+ const q=normF($('q').value);
+ return list.filter(x=>(!x.r.variantOf||q||activeF(s)||$('sortF').value!=='default')&&(!q||x.text.includes(q)))
+}
+function sortedF(rows,k){
+ if(k==='default')return rows;
+ if(k==='name')return rows.sort((a,b)=>a.r.name.localeCompare(b.r.name,'uk'));
+ const get=x=>{
+  if(k==='difficulty')return ({easy:1,medium:2,hard:3})[x.r.difficulty]??null;
+  if(k==='newest')return Date.parse(x.r.createdAt||dates.get(x.r.id))||null;
+  if(k==='random'){if(!shuffle.has(x.r.id))shuffle.set(x.r.id,Math.random());return shuffle.get(x.r.id)}
+  return x.values[k]
+ };
+ const sign=['rating','newest','protein'].includes(k)?-1:1;
+ return rows.sort((a,b)=>{const u=get(a),v=get(b);return u===v?0:u===null?1:v===null?-1:(u-v)*sign})
+}
+function resultsF(){
+ cacheF=records.map(analyze);
+ const matches=sortedF(baseF(cacheF,applied).filter(x=>matchesF(x,applied)),$('sortF').value);
+ showChips(matches.length);return matches.map(x=>x.r)
+}
+function clearF(){applied=blankF();$('q').value='';$('sortF').value='default';render()}
+function showChips(n){
+ const c=[];
+ function chip(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text+' ×';b.onclick=()=>{fn();render()};c.push(b)}
+ for(const [k,ids] of Object.entries(applied.groups))for(const id of ids)chip((k==='missing'?'Бракує · ':'')+(optionsF(k).find(v=>v[0]===id)?.[1]||'Без назви'),()=>applied.groups[k]=ids.filter(i=>i!==id));
+ for(const [k,[lo,hi]] of Object.entries(applied.ranges))chip(fields[k]+' '+[lo===null?'':'від '+lo,hi===null?'':'до '+hi].join(' ').trim(),()=>delete applied.ranges[k]);
+ for(const k in ingLabels)for(const id of applied[k])chip(ingLabels[k]+' · '+(productMap.get(id)?.name||'Видалений продукт'),()=>applied[k]=applied[k].filter(i=>i!==id));
+ if(applied.fav)chip('Обрані',()=>applied.fav=false);
+ $('favF').setAttribute('aria-pressed',String(applied.fav));$('favF').textContent=applied.fav?'★ Обрані':'☆ Обрані';
+ $('openF').textContent='Фільтри'+(c.length?' ('+c.length+')':'');
+ $('chipsF').replaceChildren(...c);
+ if(c.length||$('q').value||$('sortF').value!=='default'){
+ const reset=document.createElement('button');reset.textContent='Скинути все';reset.onclick=clearF;
+ $('chipsF').append(reset,'Знайдено · '+n)
+ }
+ $('warnF').textContent=(!available?'База продуктів недоступна. ':'')+(!unitReady?'Не завантажено відповідники одиниць. ':'')+(!prefsReady?'Довідники й збережені фільтри не підключені. Перевір SQL і з’єднання.':'')
+}
+const quick={total:[15,30,45,60,90,120],active:[10,15,30,45,60],price:[50,75,100,150],rating:[7,8,9],kcal:[300,500,700,1000],protein:[20,30,40]};
+function rangesF(ks){return ks.map(k=>`<div class="rangeF"><strong>${fields[k]}</strong><div>${[0,1].map(i=>`<input type="number" step="${k==='rating'?0.5:'any'}" min="${k==='rating'?1:0}" ${k==='rating'?'max="10"':''} aria-label="${fields[k]} ${i?'до':'від'}" data-range="${k}" placeholder="${i?'До':'Від'}" value="${esc(draft.ranges[k]?.[i]??'')}">`).join('')}</div>${(quick[k]||[]).map(n=>`<button data-quick="${k}" data-val="${n}">${['rating','protein'].includes(k)?'від':'до'} ${n}</button>`).join('')}</div>`).join('')}
+function groupF(k){
+ return `<details data-group="${k}" ${draft.groups[k]?.length?'open':''}><summary>${groupTitles[k]} <small></small></summary>${k==='missing'?'<p>Будь-яка вибрана прогалина</p>':''}${optionsF(k).map(([id,name])=>`<label class="choiceF"><input type="checkbox" value="${esc(id)}" ${draft.groups[k]?.includes(id)?'checked':''}>${esc(name)}<small></small></label>`).join('')}</details>`
+}
+const sectionF=(t,h,open=false)=>`<details ${open?'open':''}><summary>${t}</summary>${h}</details>`;
+function drawerF(){
+ cacheF=records.map(analyze);draft=structuredClone(applied);paintF();$('drawerF').showModal()
+}
+function paintF(){
+ $('fBody').innerHTML=`<div class="savedF"><select id="presetF" aria-label="Збережені фільтри"><option value="">Збережені фільтри</option>${prefs.saved.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select><button id="delF" aria-label="Видалити набір">Видалити</button></div>
+ <label class="choiceF"><input id="onlyF" type="checkbox" ${draft.fav?'checked':''}>Лише обрані</label>
+ <p>У групі достатньо одного збігу. Між групами діють усі умови.</p>
+ ${['collection','dish','main'].map(groupF).join('')}
+ ${sectionF('Час приготування',rangesF(['total','active']),!!(draft.ranges.total||draft.ranges.active))}
+ ${groupF('difficulty')}
+ ${sectionF('Оцінка і ціна порції',rangesF(['rating','price']),!!(draft.ranges.price||draft.ranges.rating))}
+ ${sectionF('Поживність порції',rangesF(nutrientKeys),nutrientKeys.some(k=>draft.ranges[k]))}
+ ${sectionF('Інгредієнти та запаси',`<p>Вибери продукти з бази. Для виключення та запасів перевіряємо лише повністю прив’язані рецепти. Кількість запасів не враховується.</p>
+ <select id="modeF" aria-label="Збіг продуктів"><option>Усі вибрані продукти</option><option ${draft.any?'selected':''}>Хоча б один продукт</option></select>
+ ${Object.keys(ingLabels).map(k=>`<div class="prodF"><label>${ingLabels[k]}<input type="search" data-find="${k}" placeholder="Назва продукту"></label><div id="picked-${k}"></div><div id="found-${k}"></div></div>`).join('')}`,Object.keys(ingLabels).some(k=>draft[k].length))}
+ ${['cuisine','method','occasion','diet','missing'].map(groupF).join('')}
+ <button class="ghost" id="dictF">Редагувати довідники</button>`;
+ $('presetF').onchange=e=>{if(e.target.value!==''){draft=structuredClone(prefs.saved[+e.target.value].state);paintF();$('presetF').value=e.target.value}};
+ $('delF').onclick=async()=>{const i=$('presetF').value;if(i!==''&&confirm('Видалити набір фільтрів?')){const p=structuredClone(prefs);p.saved.splice(+i,1);if(await writeF(p))paintF()}};
+ $('dictF').onclick=()=>openDict('dish');
+ for(const k in ingLabels)productsF(k);
+ refreshF()
+}
+function productsF(k){
+ const q=normF($('fBody').querySelector('[data-find="'+k+'"]').value);
+ $('picked-'+k).innerHTML=draft[k].map(id=>`<button data-remove="${k}" data-id="${esc(id)}">${esc(productMap.get(id)?.name||'Видалений продукт')} ×</button>`).join('');
+ $('found-'+k).innerHTML=q?foodCatalogue.filter(p=>normF(p.name).includes(q)&&!draft[k].includes(p.id)).slice(0,12).map(p=>`<button data-plus="${k}" data-id="${esc(p.id)}">＋ ${esc(p.name)}</button>`).join('')||'<small>Немає збігів</small>':''
+}
+function refreshF(){
+ draft.fav=$('onlyF').checked;draft.any=$('modeF').selectedIndex===1;
+ draft.groups={};draft.ranges={};let err='';
+ for(const g of $('fBody').querySelectorAll('[data-group]')){
+ const ids=Array.from(g.querySelectorAll('input:checked'),i=>i.value);
+ if(ids.length)draft.groups[g.dataset.group]=ids;
+ g.querySelector('summary small').textContent=ids.length||''
+ }
+ for(const k in fields){
+ const pair=Array.from($('fBody').querySelectorAll('[data-range="'+k+'"]'));
+ const [a,b]=pair.map(i=>numF(i.value));
+ if(pair.some(i=>!i.validity.valid)||(a!==null&&b!==null&&a>b))err='Перевір межі поля «'+fields[k]+'»';
+ if(a!==null||b!==null)draft.ranges[k]=[a,b]
+ }
+ const pool=cacheF.filter(x=>!normF($('q').value)||x.text.includes(normF($('q').value)));
+ for(const group of $('fBody').querySelectorAll('[data-group]')){
+ const k=group.dataset.group,counts=new Map();
+ for(const x of pool)if(matchesF(x,draft,k))for(const id of x.tags[k])counts.set(id,(counts.get(id)||0)+1);
+ for(const input of group.querySelectorAll('input'))input.nextElementSibling.textContent=counts.get(input.value)||0
+ }
+ const n=baseF(cacheF,draft).filter(x=>matchesF(x,draft)).length;
+ $('errF').textContent=err;$('applyF').disabled=$('saveF').disabled=!!err;
+ $('applyF').textContent='Показати · '+n
+}
+$('fBody').oninput=e=>{if(e.target.dataset.find)productsF(e.target.dataset.find);else if(e.target.id!=='presetF')refreshF()};
+$('fBody').onclick=e=>{
+ const {quick:k,val,plus,remove,id}=e.target.dataset;
+ if(k){const idx=['rating','protein'].includes(k)?0:1;$('fBody').querySelectorAll('[data-range="'+k+'"]').forEach((el,i)=>el.value=i===idx?val:'');refreshF()}
+ if(plus||remove){const key=plus||remove;draft[key]=plus?[...draft[key],id]:draft[key].filter(i=>i!==id);if(plus)$('fBody').querySelector('[data-find="'+key+'"]').value='';productsF(key);refreshF()}
+};
+$('openF').onclick=drawerF;
+$('applyF').onclick=()=>{applied=structuredClone(draft);$('drawerF').close();render()};
+$('resetF').onclick=()=>{draft=blankF();paintF()};
+$('favF').onclick=()=>{applied.fav=!applied.fav;render()};
+$('sortF').innerHTML=Object.entries(sortNames).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$('sortF').onchange=()=>{shuffle.clear();render()};
+$('rollF').onclick=()=>{const a=resultsF();if(a.length)detail(a[Math.floor(Math.random()*a.length)].id);else toast('Немає рецептів за цими умовами')};
+
+function validPrefs(p){
+ return p&&keys.every(k=>Array.isArray(p.dict?.[k])&&p.dict[k].every(o=>typeof o.id==='string'&&typeof o.name==='string'))&&Array.isArray(p.saved)&&p.saved.every(v=>{
+ const s=v?.state;return typeof v?.name==='string'&&s&&Object.keys(ingLabels).every(k=>Array.isArray(s[k]))&&s.groups&&Object.entries(s.groups).every(([k,a])=>Object.hasOwn(groupTitles,k)&&Array.isArray(a))&&s.ranges&&Object.entries(s.ranges).every(([k,a])=>Object.hasOwn(fields,k)&&Array.isArray(a)&&a.length===2)
+ })
+}
+async function loadF(){
+ const uid=cloudUser.id;
+ prefs=defaults();revision=0;prefsReady=false;units=[];foodCatalogue=[];productMap.clear();catalogueReady=false;
+ const [a,b,c]=await Promise.allSettled([refreshFoodCatalogue(),cloudClient.from('food_unit_conversions').select('*'),cloudClient.from('recipe_preferences').select('settings,revision').eq('user_id',uid).maybeSingle()]);
+ if(cloudUser?.id!==uid)return;
+ available=a.status==='fulfilled';unitReady=!!b.value?.data;units=b.value?.data||[];
+ if(c.status==='fulfilled'&&!c.value.error){
+ const row=c.value.data;
+ if(!row||validPrefs(row.settings)){prefsReady=true;if(row){prefs=row.settings;revision=row.revision}}
+ }
+}
+async function writeF(next){
+ if(!prefsReady||!cloudUser){alert('Підключи таблицю recipe_preferences за інструкцією та онови сторінку.');return false}
+ if(writing)return false;
+ writing=true;
+ const uid=cloudUser.id;
+ try{
+ const table=cloudClient.from('recipe_preferences'),row={settings:next,revision:revision+1};
+ const op=revision?table.update(row).eq('user_id',uid).eq('revision',revision):table.insert({...row,user_id:uid});
+ const {data,error}=await op.select('revision').maybeSingle();
+ if(error&&error.code!=='23505')throw error;
+ if(!data)throw Error('Налаштування змінилися на іншому пристрої. Онови сторінку.');
+ if(cloudUser?.id!==uid)return false;
+ prefs=next;revision=data.revision;render();return true
+ }catch(e){alert('Не збережено. '+e.message);return false}finally{writing=false}
+}
+$('saveF').onclick=async()=>{
+ const name=prompt('Назва набору (без тексту пошуку й сортування)')?.trim().slice(0,60);if(!name)return;
+ const p=structuredClone(prefs),i=p.saved.findIndex(v=>normF(v.name)===normF(name));
+ if(i>=0&&!confirm('Замінити цей набір?'))return;
+ p.saved[i<0?p.saved.length:i]={name,state:structuredClone(draft)};
+ if(await writeF(p)){paintF();$('presetF').value=String(i<0?p.saved.length-1:i)}
+};
+function openDict(k){
+ const modal=$('dictDialog'),list=prefs.dict[k];
+ $('dictContent').innerHTML=`<select aria-label="Довідник" id="typeF">${keys.map(t=>`<option value="${t}" ${k===t?'selected':''}>${titles[t]}</option>`).join('')}</select>
+ <p>Зміни синхронізуються через Supabase. Архів ховає пункт у нових рецептах, зберігаючи прив’язки.</p>
+ <form id="newF"><input aria-label="Назва" required maxlength="54" placeholder="Новий пункт"><button class="primary">Додати</button></form>
+ ${list.map((o,i)=>`<div class="dictRow"><span>${esc(o.name)}</span><button data-editf="${i}">Змінити</button><button data-hidef="${i}">${o.hidden?'Повернути':'В архів'}</button></div>`).join('')}`;
+ $('typeF').onchange=e=>openDict(e.target.value);
+ async function change(i,hide,name){
+ const p=structuredClone(prefs),arr=p.dict[k];
+ if(hide)arr[i].hidden=!arr[i].hidden;
+ else{
+ if(!name?.trim())return;
+ name=name.trim().slice(0,54);
+ if(arr.some((o,j)=>j!==i&&normF(o.name)===normF(name)))return alert('Така назва вже є');
+ if(i===-1)arr.push({id:crypto.randomUUID(),name});else arr[i].name=name
+ }
+ if(await writeF(p)&&modal.open){openDict(k);paintF()}
+ }
+ $('newF').onsubmit=e=>{e.preventDefault();change(-1,false,e.target.querySelector('input').value)};
+ $('dictContent').onclick=e=>{const {editf,hidef}=e.target.dataset;if(editf!==undefined)change(+editf,false,prompt('Нова назва',list[editf].name));if(hidef!==undefined)change(+hidef,true)};
+ if(!modal.open)modal.showModal()
+}
+for(const id of ['drawerF','dictDialog']){
+ const el=$(id);el.onclick=e=>{if(e.target===el||e.target.closest('[data-dismiss]'))el.close()}
+}
+
+function summaryF(r){
+ const {values:v}=analyze(r);
+ const text=[v.total?duration(v.total):'',v.rating!==null?'★ '+v.rating:'',v.price!==null?formatPortionNumber(v.price)+' Kč':'',v.kcal!==null?formatPortionNumber(v.kcal)+' ккал':'',v.protein!==null?formatPortionNumber(v.protein)+' г білка':''].filter(Boolean).join(' · ');
+ return text?`<small class="summaryF">${esc(text)}</small>`:''
+}
+
+
+$('addBtn').onclick=()=>editor(null);['q'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('gridBtn').onclick=()=>{view='grid';localStorage.setItem(VIEW,view);render()};$('listBtn').onclick=()=>{view='list';localStorage.setItem(VIEW,view);render()};$('themeSideRecipes').onclick=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('ferentsos_theme',document.documentElement.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('ferentsos_theme')==='dark')document.documentElement.classList.add('dark');function exportData(){const blob=new Blob([JSON.stringify({format:'FerentsOS-recipes-v1',exportedAt:new Date().toISOString(),recipes:records,preferences:prefsReady?prefs:undefined},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ferentsos-recipes-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Резервну копію завантажено')};$('exportBtn').onclick=exportData;$('exportMobile').onclick=exportData;$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='FerentsOS-recipes-v1'||!Array.isArray(data.recipes)||!data.recipes.every(r=>r&&typeof r.name==='string'&&typeof r.id==='string'))throw Error('Формат не підтримується');if(!confirm('Замінити поточні рецепти імпортованими? Спершу експортуй свої дані.'))return;if(data.preferences&&validPrefs(data.preferences)&&confirm('Відновити також довідники та набори фільтрів із цієї копії? Поточні налаштування буде замінено.')){if(!await writeF(data.preferences))return}records=data.recipes.map(normalizeCollection).filter(r=>!['family-pie-nopowder','family-livance'].includes(r.id)).map(r=>{const c=SEED.find(x=>x.id===r.id);return {...r,...(c&&namesForMigration(r,c))}});save();render();toast('Імпорт завершено. Дані передаються в Supabase')}catch(err){alert('Помилка імпорту: '+err.message)}finally{e.target.value=''}};render();
 
 const SUPABASE_URL='https://vlpmmoxjeyjohqysebba.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable__009a5BT4lvoaSgJ3Z7bFQ_sfTpWwZo';
@@ -425,20 +809,20 @@ async function cloudPersist(snapshot){
 }
 async function cloudLoad(){
  cloudState('◌ Завантаження…','saving');
- const {data,error}=await cloudClient.from('recipes').select('id,data').order('created_at',{ascending:true});
+ const {data,error}=await cloudClient.from('recipes').select('id,data,created_at').order('created_at',{ascending:true});
  if(error)throw error;
  cloudRows=new Map();const imported=[];
- for(const row of data){if(row.data&&typeof row.data.id==='string'){cloudRows.set(row.data.id,row.id);imported.push(normalizeCollection(row.data))}}
- records=imported;render();
+ for(const row of data){if(row.data&&typeof row.data.id==='string'){cloudRows.set(row.data.id,row.id);dates.set(row.data.id,row.created_at);imported.push(normalizeCollection(row.data))}}
+ records=imported;await loadF();render();
  $('cloudWelcome').hidden=imported.length!==0;
  cloudState('✓ Підключено до Supabase','ok');
 }
 async function cloudAfterLogin(user){
  cloudUser=user;
- $('authGate').style.display='none';$('accountBtn').style.display='inline-block';$('accountBtn').textContent='Вийти · '+(user.email||'');
- try{await cloudLoad()}catch(e){cloudFail(e);$('authGate').style.display='grid';$('authError').textContent='Помилка завантаження: '+e.message;cloudUser=null;}
+ $('accountBtn').style.display='inline-block';$('accountBtn').textContent='Вийти · '+(user.email||'');
+ try{await cloudLoad();$('authGate').style.display='none'}catch(e){cloudFail(e);$('authGate').style.display='grid';$('authError').textContent='Помилка завантаження: '+e.message;cloudUser=null;}
 }
-function cloudLogoutView(){cloudUser=null;cloudRows.clear();records=[];render();$('cloudWelcome').hidden=true;$('authGate').style.display='grid';$('accountBtn').style.display='none';cloudState('○ Не авторизовано');}
+function cloudLogoutView(){cloudUser=null;cloudRows.clear();records=[];prefs=defaults();prefsReady=false;dates.clear();productMap.clear();foodCatalogue=[];units=[];clearF();$('cloudWelcome').hidden=true;$('authGate').style.display='grid';$('accountBtn').style.display='none';cloudState('○ Не авторизовано');}
 async function initializeCloud(){
  if(!window.supabase?.createClient){$('authError').textContent='Не завантажилася бібліотека Supabase. Перевір підключення до інтернету й онови сторінку.';cloudState('⚠ Немає з’єднання','error');return}
  cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
