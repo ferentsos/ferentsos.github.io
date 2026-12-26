@@ -283,17 +283,48 @@ async function refreshFoodCatalogue(){
  if(error)throw error;
  foodCatalogue=data||[];productMap=new Map(foodCatalogue.map(p=>[p.id,p]));available=true;catalogueReady=true;
 }
+// Only exact names (ignoring capitalization), or explicitly selected IDs.
+function prepareProductLinks(items,catalogue){
+ const missing=new Map(),links=[];
+ for(const item of items){
+  const key=normF(item.name);
+  const selected=item.productId&&catalogue.find(p=>p.id===item.productId);
+  const matches=catalogue.filter(p=>normF(p.name)===key);
+  if(!selected&&matches.length>1)throw Error('Для «'+item.name+'» є кілька точних збігів. Вибери потрібний продукт зі списку.');
+  const known=selected||matches[0];
+  if(known){links.push({item,known,key});continue}
+  if(!missing.has(key))missing.set(key,item.name);
+  links.push({item,key});
+ }
+ return {missing,links}
+}
+async function resolveRecipeProducts(items,catalogue,approve,create){
+ const {missing,links}=prepareProductLinks(items,catalogue);
+ if(missing.size&&!approve([...missing.values()]))return false;
+ const added=new Map();
+ for(const link of links){
+  let p=link.known||added.get(link.key);
+  if(!p){
+   p=await create(missing.get(link.key));
+   added.set(link.key,p);
+  }
+  link.item.productId=p.id;
+  link.item.name=p.name;
+  link.item.pendingProduct=false;
+ }
+ return true
+}
 function productLabel(it){
  if(it.productId){const p=foodCatalogue.find(p=>p.id===it.productId);return p?'✓ З бази: '+p.name:'⚠ Продукт не знайдено в базі — вибери знову';}
  if(it.pendingProduct)return '⚠ Новий продукт — калорійність потрібно заповнити в базі';
- return 'Вибери продукт зі списку або натисни «Створити»';
+ return it.name?'Не прив’язано — вибери зі списку або підтвердь новий продукт під час збереження.':'Введи назву продукту';
 }
 function structuredInputRows(items){return items.map((it,i)=>`<div class="ingredient-editor-row" data-ingredient-row="1"><input class="ing-name" aria-label="Продукт ${i+1}" autocomplete="off" placeholder="Почни вводити продукт…" value="${esc(it.name||'')}" data-product-id="${esc(it.productId||'')}" data-product-pending="${it.pendingProduct?1:0}"><input class="ing-quantity" aria-label="Кількість ${i+1}" placeholder="—" value="${esc(it.quantity??'')}"><input class="ing-unit" aria-label="Одиниця ${i+1}" placeholder="—" value="${esc(it.unit||'')}"><input class="ing-note" aria-label="Примітка ${i+1}" placeholder="За смаком / примітка" value="${esc(it.note||'')}"><button type="button" class="ghost remove-ingredient" data-remove-ingredient="1" title="Прибрати рядок">×</button><div class="product-choice-menu" data-choice-menu></div><div class="product-choice-state ${it.pendingProduct?'pending':''}" data-product-state>${esc(productLabel(it))}</div><label class="field-inline" style="grid-column:1/-1;margin:0 0 5px"><input type="checkbox" class="ing-scalable" ${it.scalable===false?'':'checked'}> Перераховувати кількість залежно від порцій</label></div>`).join('')}
 function structuredBlock(r,isLegacy){
  const items=structuredItems(r)||[];
  if(!isLegacy&&!items.length)items.push({name:'',quantity:'',unit:'',note:'',scalable:true});
  const base=portionNumber(r.baseServings)||1;
- return `<div class="ingredient-editor" id="structuredIngredientBlock" ${isLegacy?'hidden':''}><strong>Інгредієнти — окремі поля</strong><p class="editor-help">Кількість — число або діапазон (150–200). Одиниця — окремо. Обидві межі змінюються з порціями. Невідому кількість залиш порожньою. Примітки не перераховуються.</p><div class="ingredient-editor-row ingredient-editor-titles"><span>Продукт</span><span>Кількість</span><span>Одиниця</span><span>Примітка</span><span></span></div><div id="ingredientEditorRows">${structuredInputRows(items)}</div><button type="button" class="ghost" id="addIngredientRow">＋ Додати продукт</button></div>`;
+ return `<div class="ingredient-editor" id="structuredIngredientBlock" ${isLegacy?'hidden':''}><strong>Інгредієнти — окремі поля</strong><p class="editor-help">Кількість — число або діапазон (150–200). Одиниця — окремо. Обидві межі змінюються з порціями. Невідому кількість залиш порожньою. Примітки не перераховуються. Точні збіги прив’яжуться автоматично. Нові продукти можна підтвердити одним списком під час збереження.</p><div class="ingredient-editor-row ingredient-editor-titles"><span>Продукт</span><span>Кількість</span><span>Одиниця</span><span>Примітка</span><span></span></div><div id="ingredientEditorRows">${structuredInputRows(items)}</div><button type="button" class="ghost" id="addIngredientRow">＋ Додати продукт</button></div>`;
 }
 function renderEditor(r,kind,warning=''){
  const legacy=kind==='legacy';
@@ -380,7 +411,7 @@ function productMenu(row){
  const q=input.value.trim().toLocaleLowerCase('uk-UA');
  if(!q){menu.classList.remove('open');return}
  const matches=foodCatalogue.filter(p=>p.name.toLocaleLowerCase('uk-UA').includes(q)).slice(0,12);
- // Never auto-select, even on an exact name match.
+ // Allow explicit selection; exact matches are also resolved at save.
  menu.innerHTML=matches.map(p=>`<button class="product-option" type="button" data-pick-product="${esc(p.id)}">${esc(p.name)}${p.kcal===null?' · ⚠ немає калорійності':''}</button>`).join('')+
    (foodCatalogue.some(p=>p.name.toLocaleLowerCase('uk-UA')===q)?'':`<button class="product-option" type="button" data-new-product="1">＋ Створити «${esc(input.value.trim())}» — без калорійності</button>`);
  menu.classList.add('open');
@@ -389,7 +420,7 @@ $('modalBody').addEventListener('input',e=>{
  if(!e.target.matches('.ing-name'))return;
  const row=e.target.closest('[data-ingredient-row]');
  e.target.dataset.productId='';e.target.dataset.productPending='0';
- row.querySelector('[data-product-state]').textContent='Вибери продукт із підказок або створи новий';
+ row.querySelector('[data-product-state]').textContent='Не прив’язано — вибери зі списку або підтвердь під час збереження';
  productMenu(row);
 });
 $('modalBody').addEventListener('focusin',e=>{if(e.target.matches('.ing-name'))productMenu(e.target.closest('[data-ingredient-row]'))});
@@ -446,6 +477,8 @@ $('modalBody').addEventListener('click',e=>{const edit=e.target.closest('[data-e
  if(data.kcalPerServing!=null&&data.kcalPerServing!==''&&(!Number.isFinite(Number(data.kcalPerServing))||Number(data.kcalPerServing)<0))return alert('Калорійність має бути невід’ємним числом');
  if(pendingVariantOf){data.variantOf=pendingVariantOf;data.variationLabel=data.variationLabel?.trim()||'Варіація';}
  const form=e.target, structured=form.querySelector('#structuredIngredientBlock:not([hidden])');
+ if(form.dataset.saving==='1')return;
+ if(data.baseServings&&!portionNumber(data.baseServings)){alert('Вкажи коректну кількість порцій.');return}
  if(structured){
   const ingredientItems=[...form.querySelectorAll('[data-ingredient-row]')].map(row=>({name:row.querySelector('.ing-name').value.trim(),quantity:row.querySelector('.ing-quantity').value.trim(),unit:row.querySelector('.ing-unit').value.trim(),note:row.querySelector('.ing-note').value.trim(),scalable:row.querySelector('.ing-scalable').checked,productId:row.querySelector('.ing-name').dataset.productId||null,pendingProduct:row.querySelector('.ing-name').dataset.productPending==='1'})).filter(x=>x.name);
   for(const item of ingredientItems){
@@ -456,24 +489,25 @@ $('modalBody').addEventListener('click',e=>{const edit=e.target.closest('[data-e
   }
   if(ingredientItems.length&&!portionNumber(data.baseServings)&&!confirm('Порції не вказані. Зберегти без перерахунку порцій, автоматичної поживності та додавання в покупки?'))return;
   if(!cloudClient||!cloudUser){alert('Спочатку увійди в FerentsOS');return}
-  if(ingredientItems.some(x=>!x.productId&&!x.pendingProduct)){
-   alert('Кожен інгредієнт потрібно вибрати із бази або явно створити як новий. Без автоматичного вгадування.');return;
-  }
-  // Create missing catalogue entries only at final form submission.
-  // Existing products are always referenced by immutable UUID, not their text names.
-  const submit=form.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
+  const submit=form.querySelector('button[type="submit"]');
+  form.dataset.saving='1';if(submit)submit.disabled=true;
+  const uid=cloudUser.id;
+  const stillOpen=()=>form.isConnected&&$('modal').classList.contains('show')&&cloudUser?.id===uid;
   try{
-   const newByName=new Map();
-   for(const item of ingredientItems){
-    if(!item.pendingProduct)continue;
-    const key=item.name.trim().toLocaleLowerCase('uk-UA');
-    let known=foodCatalogue.find(p=>p.name.toLocaleLowerCase('uk-UA')===key);
-    if(known){if(!confirm('Продукт «'+known.name+'» уже є в базі. Використати його замість створення нового?'))throw Error('Збереження скасовано');item.productId=known.id;item.name=known.name;item.pendingProduct=false;continue}
-    if(newByName.has(key)){item.productId=newByName.get(key);item.pendingProduct=false;continue}
-    const {data:created,error}=await cloudClient.from('food_products').insert({user_id:cloudUser.id,name:item.name,unit_basis:'g',kcal:null,auto_created:true}).select('*').single();
-    if(error)throw error;foodCatalogue.push(created);productMap.set(created.id,created);item.productId=created.id;item.pendingProduct=false;newByName.set(key,created.id);
-   }
-  }catch(err){alert('Не вдалося створити продукт: '+(err.message||err));if(submit)submit.disabled=false;return}
+   // Reload before linking, including products created on another device.
+   await refreshFoodCatalogue();
+   if(!stillOpen())return;
+   const accepted=await resolveRecipeProducts(ingredientItems,foodCatalogue,names=>confirm(
+    'Додати до бази '+names.length+' нових продуктів без калорійності?\n\n'+names.map(x=>'• '+x).join('\n')+'\n\nOK — додати всі й зберегти рецепт. Скасувати — повернутися до редагування.'
+   ),async name=>{
+    if(!stillOpen())throw Error('Збереження скасовано');
+    const {data:created,error}=await cloudClient.from('food_products').insert({user_id:uid,name,unit_basis:'g',kcal:null,auto_created:true}).select('*').single();
+    if(error)throw error;
+    foodCatalogue.push(created);productMap.set(created.id,created);return created
+   });
+   if(!accepted||!stillOpen())return;
+  }catch(err){if(stillOpen())alert('Не вдалося підготувати продукти: '+(err.message||err));return}
+  finally{delete form.dataset.saving;if(submit)submit.disabled=false}
   data.ingredientItems=ingredientItems;
   // Text fallback for search and compatibility with old backups; structured items are authoritative.
   data.ingredients=ingredientItems.map(it=>[it.name,[it.quantity,it.unit,it.note].filter(Boolean).join(' ')].filter(Boolean).join(' — ')).join('\n');
@@ -615,7 +649,7 @@ function decode12(text,products){
  });
  const count=r.ingredientItems.filter(i=>i.productId).length;
  warnings.unshift(`Точних збігів із базою продуктів — ${count} із ${r.ingredientItems.length}.`);
- if(count<r.ingredientItems.length)warnings.push('Для решти вибери продукт або підтвердь створення нового.');
+ if(count<r.ingredientItems.length)warnings.push('Інші продукти можна виправити або підтвердити одним списком під час збереження.');
  if(r.ingredientItems.some(i=>quantityBounds(i.quantity)?.[0]<quantityBounds(i.quantity)?.[1]))warnings.push('Діапазони збережено. Для точного підрахунку поживності вкажи фактичну кількість.');
  if(!r.baseServings)warnings.push('Кількість порцій не задана. До її уточнення перерахунок і покупки недоступні.');
  if(!r.steps||!r.ingredientItems.length)warnings.push('Перевір повноту інгредієнтів і кроків.');
